@@ -1,0 +1,123 @@
+'use client';
+
+import { Suspense, useCallback, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
+import {
+  FlaskConical,
+  PhoneCall,
+  ScanSearch,
+  Volume2,
+  VolumeX,
+  Wifi,
+  WifiOff,
+} from 'lucide-react';
+import { Navbar } from '@/components/Navbar';
+import { CallLabPanel } from '@/components/lab/CallLabPanel';
+import { XRayLabPanel } from '@/components/lab/XRayLabPanel';
+
+type LabMode = 'call' | 'xray';
+
+function LabContent() {
+  const searchParams = useSearchParams();
+  const initialMode: LabMode = searchParams.get('mode') === 'xray' ? 'xray' : 'call';
+  const [mode, setMode] = useState<LabMode>(initialMode);
+  const [voiceEnabled, setVoiceEnabled] = useState(true);
+  const [connected, setConnected] = useState(false);
+
+  const handleConnectionChange = useCallback((state: boolean) => {
+    setConnected(state);
+  }, []);
+
+  return (
+    <div className="min-h-screen viet-craft-bg text-[#1E2229] pb-16">
+      <Navbar
+        rightSlot={
+          <div className="flex items-center gap-2 text-xs">
+            <span
+              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl font-bold border ${
+                connected
+                  ? 'bg-[#EBF5F2] text-[#2E6F5E] border-[#2E6F5E]/25'
+                  : 'bg-red-50 text-[#B91C1C] border-red-200'
+              }`}
+            >
+              {connected ? <Wifi className="w-3.5 h-3.5" /> : <WifiOff className="w-3.5 h-3.5" />}
+              {connected ? 'Live :4000' : 'Offline'}
+            </span>
+            <button
+              onClick={() => setVoiceEnabled((v) => !v)}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border font-bold cursor-pointer transition ${
+                voiceEnabled
+                  ? 'border-[#C85A32]/30 bg-[#FDF1EC] text-[#C85A32]'
+                  : 'border-[#E5DDD0] bg-white text-[#5A616D]'
+              }`}
+            >
+              {voiceEnabled ? (
+                <Volume2 className="w-3.5 h-3.5" />
+              ) : (
+                <VolumeX className="w-3.5 h-3.5" />
+              )}
+              {voiceEnabled ? 'Loa Bật' : 'Loa Tắt'}
+            </button>
+          </div>
+        }
+      />
+
+      <main className="max-w-6xl mx-auto px-5 pt-8 space-y-6">
+        {/* Lab Hero + Mode Switcher */}
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#C85A32]">
+              <FlaskConical className="w-3.5 h-3.5" />
+              KinShield Lab • Kiểm Thử 3 Lớp Bảo Vệ
+            </div>
+            <h1 className="text-3xl sm:text-4xl font-bold text-[#1E2229]">
+              Phòng Lab Thử Nghiệm Trực Tiếp
+            </h1>
+          </div>
+
+          <div className="inline-flex rounded-2xl border border-[#E5DDD0] bg-white/90 p-1 gap-1 text-xs font-bold shadow-2xs">
+            <button
+              onClick={() => setMode('call')}
+              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl transition cursor-pointer ${
+                mode === 'call'
+                  ? 'bg-[#264673] text-white shadow-xs'
+                  : 'text-[#5A616D] hover:text-[#1E2229]'
+              }`}
+            >
+              <PhoneCall className="w-3.5 h-3.5" />
+              Cuộc gọi &amp; Đồng duyệt
+            </button>
+            <button
+              onClick={() => setMode('xray')}
+              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl transition cursor-pointer ${
+                mode === 'xray'
+                  ? 'bg-[#264673] text-white shadow-xs'
+                  : 'text-[#5A616D] hover:text-[#1E2229]'
+              }`}
+            >
+              <ScanSearch className="w-3.5 h-3.5" />
+              Soi Tin nhắn / QR / Link
+            </button>
+          </div>
+        </div>
+
+        {/* Keep CallLabPanel mounted so socket status & room stay live when switching tabs */}
+        <div className={mode === 'call' ? 'block' : 'hidden'}>
+          <CallLabPanel
+            voiceEnabled={voiceEnabled}
+            onConnectionChange={handleConnectionChange}
+          />
+        </div>
+        {mode === 'xray' && <XRayLabPanel onOpenCallTab={() => setMode('call')} />}
+      </main>
+    </div>
+  );
+}
+
+export default function LabPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen viet-craft-bg" />}>
+      <LabContent />
+    </Suspense>
+  );
+}

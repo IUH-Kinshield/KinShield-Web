@@ -6,16 +6,16 @@ import {
   ArrowRight,
   BellRing,
   CheckCircle2,
+  FlaskConical,
   HeartHandshake,
-  Home,
   Lock,
   PhoneIncoming,
   ScanSearch,
   ShieldAlert,
   ShieldCheck,
-  Users,
   Volume2,
 } from 'lucide-react';
+import { Navbar } from '@/components/Navbar';
 
 type AudienceTab = 'parents' | 'children' | 'momo';
 type PreviewStep = 0 | 1 | 2;
@@ -98,39 +98,7 @@ export default function FamilyLandingPage() {
 
   return (
     <div className="min-h-screen viet-craft-bg text-[#1E2229]">
-      {/* Minimal Header */}
-      <header className="sticky top-0 z-30 border-b border-[#E5DDD0]/80 bg-[#F9F6F0]/88 backdrop-blur-md">
-        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-[#264673] flex items-center justify-center shadow-sm">
-              <Home className="w-4 h-4 text-[#F9F6F0]" />
-            </div>
-            <span className="font-extrabold text-base tracking-tight">
-              KinShield
-            </span>
-          </Link>
-
-          <nav className="hidden md:flex items-center gap-8 text-xs font-semibold text-[#5A616D]">
-            <Link href="/xray" className="hover:text-[#264673] transition">
-              Soi X-Ray
-            </Link>
-            <Link href="/family" className="hover:text-[#264673] transition">
-              Phòng Gia Đình
-            </Link>
-            <Link href="/report" className="hover:text-[#264673] transition">
-              Biên Bản PDF
-            </Link>
-          </nav>
-
-          <Link
-            href="/family"
-            className="btn-shimmer inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#264673] hover:bg-[#1C3559] text-white text-xs font-bold transition"
-          >
-            Thử Demo
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
-      </header>
+      <Navbar />
 
       <main className="max-w-5xl mx-auto px-6 py-14 sm:py-20 space-y-24 pb-24">
         {/* ==================== AIRY EDITORIAL HERO ==================== */}
@@ -153,11 +121,11 @@ export default function FamilyLandingPage() {
 
             <div className="flex flex-wrap items-center gap-4 pt-1">
               <Link
-                href="/family"
+                href="/lab"
                 className="btn-shimmer inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-[#264673] hover:bg-[#1C3559] text-white font-bold text-sm shadow-lg shadow-[#264673]/20 transition hover:-translate-y-0.5"
               >
-                <Users className="w-4 h-4" />
-                Mở Phòng Gia Đình
+                <FlaskConical className="w-4 h-4" />
+                Mở Phòng Lab
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <a
@@ -266,7 +234,7 @@ export default function FamilyLandingPage() {
                     <span className="inline-flex items-center gap-1 text-[#2E6F5E]">
                       <Lock className="w-3.5 h-3.5" /> Không lưu ghi âm
                     </span>
-                    <Link href="/family" className="text-[#264673] font-bold hover:underline">
+                    <Link href="/lab" className="text-[#264673] font-bold hover:underline">
                       Chạy thử →
                     </Link>
                   </div>
@@ -305,10 +273,10 @@ export default function FamilyLandingPage() {
                 </p>
               </div>
               <Link
-                href="/family"
+                href="/lab"
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F2D194] hover:underline"
               >
-                Mở demo 2 máy <ArrowRight className="w-3.5 h-3.5" />
+                Thử trong Phòng Lab <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
@@ -327,7 +295,7 @@ export default function FamilyLandingPage() {
               </div>
 
               <Link
-                href="/xray"
+                href="/lab?mode=xray"
                 className="craft-card rounded-3xl p-7 flex flex-col justify-between gap-8 hover:border-[#264673] transition"
               >
                 <div className="w-10 h-10 rounded-xl bg-[#FCF6E8] text-[#8F6217] flex items-center justify-center">
@@ -399,10 +367,10 @@ export default function FamilyLandingPage() {
             Trải nghiệm trực tiếp giữa Máy Mẹ &amp; Máy Con.
           </h2>
           <Link
-            href="/family"
+            href="/lab"
             className="btn-shimmer inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-[#C85A32] hover:bg-[#AD4824] text-white font-extrabold text-sm shadow-lg shadow-[#C85A32]/20 transition hover:-translate-y-0.5"
           >
-            Mở Phòng Khiên Gia Đình
+            Mở Phòng Lab KinShield
             <ArrowRight className="w-4 h-4" />
           </Link>
         </section>
