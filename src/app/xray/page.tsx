@@ -183,7 +183,7 @@ export default function XRayPage() {
     } catch (err) {
       setError(
         err instanceof Error
-          ? `Không kết nối được KinShield-API (:4000): ${err.message}`
+          ? `Không kết nối được KinShield-Core (:4000): ${err.message}`
           : 'Lỗi khi quét X-Ray',
       );
     } finally {
