@@ -111,12 +111,15 @@ export default function FamilyLandingPage() {
           </Link>
 
           <nav className="hidden md:flex items-center gap-8 text-xs font-semibold text-[#5A616D]">
-            <a href="#layers" className="hover:text-[#264673] transition">
-              3 Lớp Bảo Vệ
-            </a>
-            <a href="#for-who" className="hover:text-[#264673] transition">
-              Cho Cả Nhà
-            </a>
+            <Link href="/xray" className="hover:text-[#264673] transition">
+              Soi X-Ray
+            </Link>
+            <Link href="/family" className="hover:text-[#264673] transition">
+              Phòng Gia Đình
+            </Link>
+            <Link href="/report" className="hover:text-[#264673] transition">
+              Biên Bản PDF
+            </Link>
           </nav>
 
           <Link
@@ -323,18 +326,21 @@ export default function FamilyLandingPage() {
                 </div>
               </div>
 
-              <div className="craft-card rounded-3xl p-7 flex flex-col justify-between gap-8">
+              <Link
+                href="/xray"
+                className="craft-card rounded-3xl p-7 flex flex-col justify-between gap-8 hover:border-[#264673] transition"
+              >
                 <div className="w-10 h-10 rounded-xl bg-[#FCF6E8] text-[#8F6217] flex items-center justify-center">
                   <ScanSearch className="w-5 h-5" />
                 </div>
                 <div className="space-y-2">
-                  <div className="text-xs font-mono font-bold text-[#8F6217]">LỚP 01 • ZERO-DAY</div>
-                  <h3 className="font-extrabold text-lg">Soi 1 chạm X-Ray</h3>
+                  <div className="text-xs font-mono font-bold text-[#8F6217]">LỚP 01 • LIVE</div>
+                  <h3 className="font-extrabold text-lg">Soi 1 chạm X-Ray →</h3>
                   <p className="text-sm text-[#5A616D] leading-relaxed">
                     Quét ảnh chat Zalo, bill giả, VietQR và link mới tạo chưa có trong blacklist.
                   </p>
                 </div>
-              </div>
+              </Link>
             </div>
           </div>
         </section>
