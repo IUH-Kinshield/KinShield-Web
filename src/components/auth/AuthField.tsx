@@ -2,6 +2,7 @@
 
 import { Input } from "@/components/ui/input";
 import type { AuthFieldConfig } from "@/lib/auth-validation";
+import Link from "next/link";
 
 type AuthFieldProps = {
   field: AuthFieldConfig;
@@ -16,9 +17,19 @@ export function AuthField({ field, value, error, onChange }: AuthFieldProps) {
 
   return (
     <div className="space-y-2">
-      <label htmlFor={inputId} className="text-sm font-semibold text-[#1e2229]">
-        {field.label}
-      </label>
+      <div className="flex items-center justify-between">
+        <label htmlFor={inputId} className="text-sm font-semibold text-[#1e2229]">
+          {field.label}
+        </label>
+        {field.action ? (
+          <Link
+            href={field.action.href}
+            className="text-xs font-medium text-[#777d86] transition hover:text-[#264673]"
+          >
+            {field.action.label}
+          </Link>
+        ) : null}
+      </div>
       <Input
         id={inputId}
         name={field.name}

@@ -1,8 +1,10 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
+import { useAuthFlow } from "@/components/auth/AuthFlowProvider";
 import { AuthField } from "@/components/auth/AuthField";
 import { AuthFormShell } from "@/components/auth/AuthFormShell";
 import { authFormConfig, authSchemas, type AuthFlow } from "@/lib/auth-validation";
@@ -17,9 +19,18 @@ function createInitialValues(flow: AuthFlow) {
 
 export function AuthForm({ flow }: AuthFormProps) {
   const config = authFormConfig[flow];
+  const router = useRouter();
+  const { pendingVerificationEmail, setPendingVerificationEmail } = useAuthFlow();
+  const hasPendingVerificationEmailOnEntry = useRef(Boolean(pendingVerificationEmail));
   const [values, setValues] = useState<Record<string, string>>(() => createInitialValues(flow));
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [notice, setNotice] = useState("");
+
+  useEffect(() => {
+    if (flow === "verifyEmail" && !hasPendingVerificationEmailOnEntry.current) {
+      router.replace("/auth/register");
+    }
+  }, [flow, router]);
 
   function updateField(name: string, value: string) {
     setValues((current) => ({ ...current, [name]: value }));
@@ -34,7 +45,16 @@ export function AuthForm({ flow }: AuthFormProps) {
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const result = authSchemas[flow].safeParse(values);
+    if (flow === "verifyEmail" && !pendingVerificationEmail) {
+      router.replace("/auth/register");
+      return;
+    }
+
+    const valuesToValidate =
+      flow === "verifyEmail"
+        ? { ...values, email: pendingVerificationEmail ?? "" }
+        : values;
+    const result = authSchemas[flow].safeParse(valuesToValidate);
 
     if (!result.success) {
       const nextErrors: Record<string, string> = {};
@@ -50,7 +70,26 @@ export function AuthForm({ flow }: AuthFormProps) {
     }
 
     setErrors({});
-    setNotice("Thông tin hợp lệ. Kết nối API xác thực chưa được triển khai.");
+    setNotice("");
+
+    switch (flow) {
+      case "register":
+        setPendingVerificationEmail(values.email);
+        router.push("/auth/email/verify");
+        return;
+      case "verifyEmail":
+        setPendingVerificationEmail(null);
+        router.replace("/auth");
+        return;
+      case "forgotPassword":
+        router.push("/auth/password/reset");
+        return;
+      case "resetPassword":
+        router.replace("/auth");
+        return;
+      default:
+        setNotice("Thông tin hợp lệ. Kết nối API xác thực chưa được triển khai.");
+    }
   }
 
   return (
