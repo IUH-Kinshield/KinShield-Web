@@ -8,6 +8,7 @@ import { useAuthFlow } from "@/components/auth/AuthFlowProvider";
 import { AuthField } from "@/components/auth/AuthField";
 import { AuthFormShell } from "@/components/auth/AuthFormShell";
 import { authFormConfig, authSchemas, type AuthFlow } from "@/lib/auth-validation";
+import { createEmptyAuthFormValues } from "@/lib/auth-form-state";
 import {
   useChangePassword,
   useForgotPassword,
@@ -30,18 +31,20 @@ const pendingLabels: Record<AuthFlow, string> = {
   changePassword: "Đang cập nhật...",
 };
 
-function createInitialValues(flow: AuthFlow) {
-  return Object.fromEntries(authFormConfig[flow].fields.map((field) => [field.name, ""]));
-}
-
 export function AuthForm({ flow }: AuthFormProps) {
   const config = authFormConfig[flow];
   const router = useRouter();
   const { pendingVerificationEmail, setPendingVerificationEmail } = useAuthFlow();
   const hasPendingVerificationEmailOnEntry = useRef(Boolean(pendingVerificationEmail));
-  const [values, setValues] = useState<Record<string, string>>(() => createInitialValues(flow));
+  const [values, setValues] = useState<Record<string, string>>(() => createEmptyAuthFormValues(flow));
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [notice, setNotice] = useState("");
+  function resetForm() {
+    setValues(createEmptyAuthFormValues(flow));
+    setErrors({});
+    setNotice("");
+  }
+
   const loginMutation = useLogin();
   const registerMutation = useRegister();
   const verifyEmailMutation = useVerifyEmail();
@@ -107,10 +110,16 @@ export function AuthForm({ flow }: AuthFormProps) {
       case "login":
         loginMutation.mutate(
           { email: values.email, password: values.password },
-          { onSuccess: () => setNotice("Đăng nhập thành công.") },
+          {
+            onSuccess: () => {
+              resetForm();
+              router.replace("/profile");
+            },
+          },
         );
         return;
-      case "register":
+      case "register": {
+        const registrationEmail = values.email;
         registerMutation.mutate(
           {
             email: values.email,
@@ -119,17 +128,20 @@ export function AuthForm({ flow }: AuthFormProps) {
           },
           {
             onSuccess: () => {
-              setPendingVerificationEmail(values.email);
+              setPendingVerificationEmail(registrationEmail);
+              resetForm();
               router.push("/auth/email/verify");
             },
           },
         );
         return;
+      }
       case "verifyEmail":
         verifyEmailMutation.mutate(
           { email: valuesToValidate.email, code: values.code },
           {
             onSuccess: () => {
+              resetForm();
               setPendingVerificationEmail(null);
               router.replace("/auth");
             },
@@ -139,19 +151,34 @@ export function AuthForm({ flow }: AuthFormProps) {
       case "forgotPassword":
         forgotPasswordMutation.mutate(
           { email: values.email },
-          { onSuccess: () => router.push("/auth/password/reset") },
+          {
+            onSuccess: () => {
+              resetForm();
+              router.push("/auth/password/reset");
+            },
+          },
         );
         return;
       case "resetPassword":
         resetPasswordMutation.mutate(
           { token: values.token, password: values.password },
-          { onSuccess: () => router.replace("/auth") },
+          {
+            onSuccess: () => {
+              resetForm();
+              router.replace("/auth");
+            },
+          },
         );
         return;
       case "changePassword":
         changePasswordMutation.mutate(
           { currentPassword: values.currentPassword, newPassword: values.newPassword },
-          { onSuccess: () => setNotice("Mật khẩu đã được cập nhật.") },
+          {
+            onSuccess: () => {
+              resetForm();
+              setNotice("Mật khẩu đã được cập nhật.");
+            },
+          },
         );
         return;
     }
