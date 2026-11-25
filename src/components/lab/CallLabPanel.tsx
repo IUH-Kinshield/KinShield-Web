@@ -30,8 +30,11 @@ import { DEMO_SCENARIOS, type DemoScenario } from '@/lib/demo-scripts';
 import type { FamilyRoomState } from '@/lib/kinshield-types';
 import { playVoiceWarning, stopVoiceWarning } from '@/lib/tts-player';
 
-const WS_BASE =
-  process.env.NEXT_PUBLIC_WS_URL?.replace(/\/$/, '') ?? 'http://localhost:4000';
+const WS_BASE = (
+  process.env.NEXT_PUBLIC_WS_URL ||
+  process.env.NEXT_PUBLIC_API_URL?.replace(/\/api\/?$/, '') ||
+  ''
+).replace(/\/$/, '');
 
 const ROOM_ID = 'FAM-2026';
 
