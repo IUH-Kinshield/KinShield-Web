@@ -7,7 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "knip": "knip",
+    "doctor": "react-doctor . --no-score --no-telemetry --blocking error --no-lint"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -33,6 +36,8 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "knip": "6.48.0",
+    "react-doctor": "0.9.23",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vitest": "^4.1.12"
