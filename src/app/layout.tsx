@@ -31,9 +31,10 @@ export default function RootLayout({
   return (
     <html
       lang="vi"
+      suppressHydrationWarning
       className={`${beVietnamPro.variable} ${loraDisplay.variable} h-full scroll-smooth antialiased`}
     >
-      <body className="min-h-full bg-paper text-ink font-sans leading-relaxed selection:bg-leaf/15">
+      <body className="min-h-full bg-background text-foreground font-sans leading-relaxed selection:bg-primary/15">
         <AppProviders>{children}</AppProviders>
       </body>
     </html>
