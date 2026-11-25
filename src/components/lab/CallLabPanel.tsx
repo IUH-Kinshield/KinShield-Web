@@ -345,10 +345,10 @@ export function CallLabPanel({
       {/* Control Strip */}
       <section className="craft-card rounded-3xl p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#264673]">
-            <Radio className="w-4 h-4 text-[#C85A32]" />
+          <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-primary">
+            <Radio className="w-4 h-4 text-primary" />
             Kịch bản mô phỏng ({ROOM_ID})
-            <span className="font-mono font-normal text-[#5A616D] normal-case">
+            <span className="font-mono font-normal text-muted-foreground normal-case">
               • Engine: {roomState.engine}
             </span>
           </div>
@@ -357,7 +357,7 @@ export function CallLabPanel({
             <button
               onClick={startDemoScenario}
               disabled={!connected || isPlayingDemo}
-              className="btn-shimmer inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#264673] hover:bg-[#1C3559] disabled:opacity-50 text-white font-bold text-xs shadow-sm cursor-pointer transition"
+              className="btn-shimmer inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary hover:bg-primary/90 disabled:opacity-50 text-primary-foreground font-bold text-xs shadow-sm cursor-pointer transition"
             >
               <Play className="w-3.5 h-3.5" />
               {isPlayingDemo ? 'Đang chạy...' : 'Chạy kịch bản'}
@@ -367,8 +367,8 @@ export function CallLabPanel({
               disabled={!connected}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border font-bold text-xs cursor-pointer transition ${
                 isMicOn
-                  ? 'border-[#B91C1C] bg-[#B91C1C] text-white animate-pulse'
-                  : 'border-[#2E6F5E]/30 bg-[#EBF5F2] hover:bg-[#2E6F5E]/15 text-[#2E6F5E]'
+                  ? 'border-destructive bg-destructive text-destructive-foreground animate-pulse'
+                  : 'border-success-foreground/30 bg-success hover:bg-success-foreground/15 text-success-foreground'
               }`}
             >
               {isMicOn ? <MicOff className="w-3.5 h-3.5" /> : <Mic className="w-3.5 h-3.5" />}
@@ -377,14 +377,14 @@ export function CallLabPanel({
             <button
               onClick={handleSimulateTransfer}
               disabled={!connected}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#C85A32]/35 bg-[#FDF1EC] hover:bg-[#F9DFD4] text-[#9E4220] font-bold text-xs cursor-pointer transition"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-primary/35 bg-accent hover:bg-accent/80 text-primary font-bold text-xs cursor-pointer transition"
             >
               <Wallet className="w-3.5 h-3.5" />
               Chuyển {selectedScenario.amountVnd.toLocaleString('vi-VN')}₫
             </button>
             <button
               onClick={emitReset}
-              className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-[#E5DDD0] bg-[#F9F6F0] hover:bg-[#EFE9DE] text-[#5A616D] text-xs font-bold cursor-pointer"
+              className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-border bg-background hover:bg-muted text-muted-foreground text-xs font-bold cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               Reset
@@ -401,14 +401,14 @@ export function CallLabPanel({
                 onClick={() => setSelectedScenario(sc)}
                 className={`text-left px-4 py-3 rounded-2xl border-2 transition cursor-pointer flex items-center justify-between gap-2 ${
                   active
-                    ? 'border-[#264673] bg-[#EDF2F9]/80'
-                    : 'border-[#E5DDD0] bg-[#F9F6F0]/70 hover:border-[#CFC4B2]'
+                    ? 'border-primary bg-secondary/80'
+                    : 'border-border bg-background/70 hover:border-border'
                 }`}
               >
-                <span className="font-extrabold text-sm text-[#1E2229] truncate">
+                <span className="font-extrabold text-sm text-foreground truncate">
                   {sc.title}
                 </span>
-                <span className="px-2 py-0.5 rounded-md bg-[#FDF1EC] text-[#C85A32] font-mono text-xs font-bold shrink-0">
+                <span className="px-2 py-0.5 rounded-md bg-accent text-primary font-mono text-xs font-bold shrink-0">
                   {sc.badge}
                 </span>
               </button>
@@ -421,43 +421,43 @@ export function CallLabPanel({
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* LEFT: PARENT PHONE */}
         <div className="lg:col-span-4 phone-bezel relative rounded-[2.6rem] p-4 flex flex-col justify-between min-h-[610px] overflow-hidden">
-          <div className="flex items-center justify-between px-2 pb-2.5 text-[11px] font-mono font-bold text-[#5A616D]">
+          <div className="flex items-center justify-between px-2 pb-2.5 text-[11px] font-mono font-bold text-muted-foreground">
             <span>21:25</span>
-            <div className="w-20 h-4 rounded-full bg-[#20242B]" />
+            <div className="w-20 h-4 rounded-full bg-foreground" />
             <span>5G • 98%</span>
           </div>
 
-          <div className="flex items-center justify-between pb-3 border-b border-[#EFE9DE]">
-            <div className="flex items-center gap-2 font-extrabold text-xs text-[#1E2229]">
-              <div className="w-7 h-7 rounded-lg bg-[#FDF1EC] text-[#C85A32] flex items-center justify-center">
+          <div className="flex items-center justify-between pb-3 border-b border-border">
+            <div className="flex items-center gap-2 font-extrabold text-xs text-foreground">
+              <div className="w-7 h-7 rounded-lg bg-accent text-primary flex items-center justify-center">
                 <Smartphone className="w-4 h-4" />
               </div>
               <div>
                 <div>MÁY CỦA MẸ</div>
-                <div className="text-[11px] font-medium text-[#5A616D]">Chế độ Chữ Lớn</div>
+                <div className="text-[11px] font-medium text-muted-foreground">Chế độ Chữ Lớn</div>
               </div>
             </div>
             <span
               className={`px-2.5 py-1 rounded-full text-[11px] font-extrabold ${
                 roomState.level === 'LOCKDOWN' || roomState.level === 'BLOCK'
-                  ? 'bg-[#B91C1C] text-white'
+                  ? 'bg-destructive text-destructive-foreground'
                   : roomState.level === 'WARN'
-                    ? 'bg-[#FCF6E8] text-[#8F6217]'
-                    : 'bg-[#EBF5F2] text-[#2E6F5E]'
+                    ? 'bg-warning text-warning-foreground'
+                    : 'bg-success text-success-foreground'
               }`}
             >
               {roomState.level}
             </span>
           </div>
 
-          <div className="mt-3 rounded-2xl border border-[#E5DDD0] bg-[#F9F6F0] p-3 space-y-1.5">
+          <div className="mt-3 rounded-2xl border border-border bg-background p-3 space-y-1.5">
             <div className="flex items-center justify-between text-xs">
-              <span className="inline-flex items-center gap-1.5 text-[#323740] font-bold truncate">
-                <PhoneCall className="w-3.5 h-3.5 text-[#264673] shrink-0" />
+              <span className="inline-flex items-center gap-1.5 text-foreground font-bold truncate">
+                <PhoneCall className="w-3.5 h-3.5 text-primary shrink-0" />
                 <span className="truncate">{selectedScenario.callerLabel}</span>
               </span>
               {isMicOn && (
-                <span className="text-[#B91C1C] font-mono text-[11px] font-extrabold animate-pulse shrink-0">
+                <span className="text-destructive font-mono text-[11px] font-extrabold animate-pulse shrink-0">
                   ● MIC
                 </span>
               )}
@@ -467,8 +467,8 @@ export function CallLabPanel({
 
           <div className="mt-3 flex-1 max-h-[260px] overflow-y-auto thin-scroll space-y-2.5 pr-1">
             {roomState.transcript.length === 0 ? (
-              <div className="text-center text-xs text-[#737882] py-14 px-4 space-y-2">
-                <div className="w-10 h-10 rounded-full bg-[#F9F6F0] border border-[#E5DDD0] mx-auto flex items-center justify-center text-[#264673]">
+              <div className="text-center text-xs text-muted-foreground py-14 px-4 space-y-2">
+                <div className="w-10 h-10 rounded-full bg-background border border-border mx-auto flex items-center justify-center text-primary">
                   <Mic className="w-4 h-4" />
                 </div>
                 <p>
@@ -482,26 +482,26 @@ export function CallLabPanel({
                   key={item.id}
                   className={`anim-fade-up p-3 rounded-2xl text-xs leading-relaxed border ${
                     item.speaker === 'caller'
-                      ? 'bg-[#F9F6F0] border-[#E5DDD0] mr-3'
-                      : 'bg-[#EDF2F9] border-[#264673]/20 ml-5'
+                      ? 'bg-background border-border mr-3'
+                      : 'bg-secondary border-primary/20 ml-5'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
                     <span
                       className={`inline-flex items-center gap-1 font-extrabold ${
-                        item.speaker === 'caller' ? 'text-[#C85A32]' : 'text-[#264673]'
+                        item.speaker === 'caller' ? 'text-primary' : 'text-primary'
                       }`}
                     >
                       <User className="w-3 h-3" />
                       {item.speaker === 'caller' ? 'Đầu dây bên kia' : 'Mẹ'}
                     </span>
                     {item.speaker === 'caller' && item.riskScore >= 55 && (
-                      <span className="px-1.5 py-0.5 rounded bg-red-100 text-[#B91C1C] font-mono text-[11px] font-bold">
+                      <span className="px-1.5 py-0.5 rounded bg-destructive/10 text-destructive font-mono text-[11px] font-bold">
                         {item.riskScore}%
                       </span>
                     )}
                   </div>
-                  <p className="text-[#1E2229] font-medium">{item.text}</p>
+                  <p className="text-foreground font-medium">{item.text}</p>
                 </div>
               ))
             )}
@@ -509,23 +509,23 @@ export function CallLabPanel({
           </div>
 
           {roomState.counterQuestion && roomState.status === 'MONITORING' && (
-            <div className="mt-2.5 rounded-2xl border border-[#D49A3A]/50 bg-[#FCF6E8] p-3 text-xs space-y-1 anim-fade-up">
-              <div className="font-extrabold text-[#8F6217] flex items-center gap-1.5">
+            <div className="mt-2.5 rounded-2xl border border-warning-foreground/50 bg-warning p-3 text-xs space-y-1 anim-fade-up">
+              <div className="font-extrabold text-warning-foreground flex items-center gap-1.5">
                 <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                 Gợi ý câu hỏi kiểm chứng:
               </div>
-              <p className="text-[#1E2229] leading-relaxed font-medium">
+              <p className="text-foreground leading-relaxed font-medium">
                 {roomState.counterQuestion}
               </p>
             </div>
           )}
 
-          <div className="mt-3 pt-3 border-t border-[#EFE9DE]">
+          <div className="mt-3 pt-3 border-t border-border">
             <div className="flex gap-1.5 text-xs">
               <select
                 value={manualSpeaker}
                 onChange={(e) => setManualSpeaker(e.target.value as 'caller' | 'parent')}
-                className="px-2 py-2 rounded-xl bg-[#F9F6F0] border border-[#E5DDD0] text-xs font-bold text-[#434852]"
+                className="px-2 py-2 rounded-xl bg-background border border-border text-xs font-bold text-foreground"
               >
                 <option value="caller">Kẻ gọi</option>
                 <option value="parent">Mẹ</option>
@@ -535,11 +535,11 @@ export function CallLabPanel({
                 onChange={(e) => setManualText(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleSendManual()}
                 placeholder="Gõ câu nói test AI..."
-                className="flex-1 px-3 py-2 rounded-xl bg-[#F9F6F0] border border-[#E5DDD0] text-xs focus:outline-none focus:border-[#264673] focus:bg-white"
+                className="flex-1 px-3 py-2 rounded-xl bg-background border border-border text-xs focus:outline-none focus:border-primary focus:bg-card"
               />
               <button
                 onClick={handleSendManual}
-                className="px-3 py-2 rounded-xl bg-[#264673] hover:bg-[#1C3559] text-white cursor-pointer"
+                className="px-3 py-2 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground cursor-pointer"
                 title="Gửi phân tích"
               >
                 <Send className="w-3.5 h-3.5" />
@@ -548,13 +548,13 @@ export function CallLabPanel({
           </div>
 
           {roomState.status === 'LOCKDOWN' && (
-            <div className="absolute inset-0 z-20 bg-[#B91C1C] text-white p-5 flex flex-col justify-between rounded-[2.2rem] anim-fade-up">
+            <div className="absolute inset-0 z-20 bg-destructive text-destructive-foreground p-5 flex flex-col justify-between rounded-[2.2rem] anim-fade-up">
               <div className="text-center space-y-2 pt-3">
-                <div className="relative inline-flex items-center justify-center w-14 h-14 rounded-full bg-white text-[#B91C1C] mx-auto shadow-lg">
+                <div className="relative inline-flex items-center justify-center w-14 h-14 rounded-full bg-card text-destructive mx-auto shadow-lg">
                   <ShieldAlert className="w-7 h-7" />
-                  <span className="absolute inset-0 rounded-full border-4 border-white/70 anim-pulse-ring" />
+                  <span className="absolute inset-0 rounded-full border-4 border-primary-foreground/70 anim-pulse-ring" />
                 </div>
-                <div className="text-[11px] font-extrabold uppercase tracking-widest text-red-100">
+                <div className="text-[11px] font-extrabold uppercase tracking-widest text-destructive-foreground">
                   Lớp 2 • Can Thiệp Khẩn Cấp
                 </div>
                 <h3 className="text-lg font-extrabold leading-snug">
@@ -562,8 +562,8 @@ export function CallLabPanel({
                 </h3>
               </div>
 
-              <div className="rounded-2xl bg-[#F9F6F0] text-[#1E2229] p-4 shadow-lg space-y-2.5">
-                <div className="flex items-center justify-between text-xs font-extrabold text-[#B91C1C]">
+              <div className="rounded-2xl bg-background text-foreground p-4 shadow-lg space-y-2.5">
+                <div className="flex items-center justify-between text-xs font-extrabold text-destructive">
                   <span className="inline-flex items-center gap-1.5">
                     <Volume2 className="w-4 h-4" /> Trợ lý AI đọc tiếng Việt
                   </span>
@@ -571,13 +571,13 @@ export function CallLabPanel({
                     {[0, 120, 240, 360, 180].map((d) => (
                       <span
                         key={d}
-                        className="w-1 bg-[#B91C1C] rounded-full anim-voice-bar"
+                        className="w-1 bg-destructive rounded-full anim-voice-bar"
                         style={{ animationDelay: `${d}ms` }}
                       />
                     ))}
                   </div>
                 </div>
-                <p className="text-sm font-semibold leading-relaxed text-[#1E2229]">
+                <p className="text-sm font-semibold leading-relaxed text-foreground">
                   &ldquo;
                   {roomState.voiceWarningScript ??
                     'Cô chú dừng lại ngay! Tuyệt đối không chuyển tiền và không đọc mã OTP!'}
@@ -588,27 +588,27 @@ export function CallLabPanel({
                     roomState.voiceWarningScript &&
                     void playVoiceWarning(roomState.voiceWarningScript)
                   }
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#264673] underline cursor-pointer"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-primary underline cursor-pointer"
                 >
                   <Volume2 className="w-3.5 h-3.5" /> Nghe lại cảnh báo
                 </button>
               </div>
 
-              <div className="rounded-2xl bg-black/20 border border-white/20 p-3.5 text-center space-y-1">
-                <div className="text-[11px] text-red-100 font-bold uppercase tracking-wider">
+              <div className="rounded-2xl bg-foreground/20 border border-primary-foreground/20 p-3.5 text-center space-y-1">
+                <div className="text-[11px] text-destructive-foreground font-bold uppercase tracking-wider">
                   Lớp 3 • Hạ Nhiệt &amp; Chờ Con Đồng Duyệt
                 </div>
-                <div className="text-3xl font-mono font-extrabold text-[#F2D194] tabular-nums">
+                <div className="text-3xl font-mono font-extrabold text-primary-foreground tabular-nums">
                   {coolOffText}
                 </div>
-                <div className="text-xs font-semibold text-white inline-flex items-center justify-center gap-1.5">
+                <div className="text-xs font-semibold text-primary-foreground inline-flex items-center justify-center gap-1.5">
                   <BellRing className="w-3.5 h-3.5" /> Đã báo động sang Máy Con
                 </div>
               </div>
 
               <button
                 onClick={handleParentSafeExit}
-                className="w-full py-3.5 rounded-xl bg-white text-[#B91C1C] hover:bg-red-50 font-extrabold text-xs shadow-md inline-flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3.5 rounded-xl bg-card text-destructive hover:bg-destructive/10 font-extrabold text-xs shadow-md inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <PhoneOff className="w-4 h-4" />
                 Cúp Máy Ngay &amp; Hủy Giao Dịch
@@ -617,25 +617,25 @@ export function CallLabPanel({
           )}
 
           {roomState.status === 'BLOCKED_SAFE' && (
-            <div className="absolute inset-0 z-30 bg-[#F9F6F0]/96 backdrop-blur-md p-6 flex flex-col items-center justify-center text-center space-y-4 border-4 border-[#2E6F5E] rounded-[2.2rem] anim-fade-up">
-              <div className="relative w-16 h-16 rounded-full bg-[#EBF5F2] text-[#2E6F5E] flex items-center justify-center">
+            <div className="absolute inset-0 z-30 bg-background/96 backdrop-blur-md p-6 flex flex-col items-center justify-center text-center space-y-4 border-4 border-success-foreground rounded-[2.2rem] anim-fade-up">
+              <div className="relative w-16 h-16 rounded-full bg-success text-success-foreground flex items-center justify-center">
                 <ShieldCheck className="w-9 h-9" />
-                <span className="absolute inset-0 rounded-full border-2 border-[#2E6F5E] anim-pulse-ring" />
+                <span className="absolute inset-0 rounded-full border-2 border-success-foreground anim-pulse-ring" />
               </div>
-              <div className="text-xs font-extrabold uppercase tracking-widest text-[#2E6F5E]">
+              <div className="text-xs font-extrabold uppercase tracking-widest text-success-foreground">
                 Bảo Vệ Thành Công
               </div>
-              <h3 className="text-xl font-extrabold text-[#1E2229]">
+              <h3 className="text-xl font-extrabold text-foreground">
                 {roomState.pendingTransfer
                   ? `${roomState.pendingTransfer.amountVnd.toLocaleString('vi-VN')}₫ ĐÃ ĐƯỢC CỨU!`
                   : 'GIAO DỊCH ĐÃ HỦY AN TOÀN!'}
               </h3>
-              <p className="text-xs text-[#5A616D] leading-relaxed font-medium">
+              <p className="text-xs text-muted-foreground leading-relaxed font-medium">
                 {roomState.resolutionMessage}
               </p>
               <button
                 onClick={emitReset}
-                className="px-5 py-2.5 rounded-xl bg-[#2E6F5E] hover:bg-[#235648] text-white text-xs font-bold shadow-sm cursor-pointer"
+                className="px-5 py-2.5 rounded-xl bg-success-foreground hover:bg-success-foreground/90 text-primary-foreground text-xs font-bold shadow-sm cursor-pointer"
               >
                 Thử kịch bản khác
               </button>
@@ -645,11 +645,11 @@ export function CallLabPanel({
 
         {/* CENTER: AI TELEMETRY */}
         <div className="lg:col-span-4 craft-card rounded-3xl p-5 flex flex-col justify-between space-y-5">
-          <div className="space-y-1 border-b border-[#EFE9DE] pb-3">
-            <div className="text-xs font-extrabold uppercase tracking-wider text-[#264673]">
+          <div className="space-y-1 border-b border-border pb-3">
+            <div className="text-xs font-extrabold uppercase tracking-wider text-primary">
               Lõi AI Threat Engine
             </div>
-            <div className="text-xs text-[#5A616D] font-medium">
+            <div className="text-xs text-muted-foreground font-medium">
               {roomState.killChainLabel}
             </div>
           </div>
@@ -657,7 +657,7 @@ export function CallLabPanel({
           <RiskRadialGauge score={roomState.riskScore} level={roomState.level} />
 
           <div className="space-y-2">
-            <div className="text-xs font-extrabold uppercase tracking-wider text-[#5A616D]">
+            <div className="text-xs font-extrabold uppercase tracking-wider text-muted-foreground">
               Chuỗi Kịch Bản (Kill-Chain)
             </div>
             <div className="grid grid-cols-4 gap-1.5 text-center text-xs">
@@ -674,9 +674,9 @@ export function CallLabPanel({
                     className={`p-2 rounded-xl border transition font-semibold ${
                       active
                         ? s.n === 4
-                          ? 'border-red-300 bg-red-50 text-[#B91C1C]'
-                          : 'border-[#D49A3A]/50 bg-[#FCF6E8] text-[#8F6217]'
-                        : 'border-[#E5DDD0] bg-[#F9F6F0] text-[#9499A3]'
+                          ? 'border-destructive/30 bg-destructive/10 text-destructive'
+                          : 'border-warning-foreground/50 bg-warning text-warning-foreground'
+                        : 'border-border bg-background text-muted-foreground'
                     }`}
                   >
                     <div className="font-mono font-extrabold">B{s.n}</div>
@@ -688,23 +688,23 @@ export function CallLabPanel({
           </div>
 
           <div className="space-y-2.5 flex-1">
-            <div className="text-xs font-extrabold uppercase tracking-wider text-[#5A616D]">
+            <div className="text-xs font-extrabold uppercase tracking-wider text-muted-foreground">
               6 Vector Tâm Lý (Cialdini)
             </div>
             <div className="space-y-2.5 text-xs">
               {PSYCH_META.map((m) => {
                 const val = roomState.psychVectors[m.key];
                 const barColor =
-                  val >= 75 ? 'bg-[#B91C1C]' : val >= 45 ? 'bg-[#C85A32]' : 'bg-[#264673]';
+                  val >= 75 ? 'bg-chart-3' : val >= 45 ? 'bg-chart-4' : 'bg-chart-1';
                 return (
                   <div key={m.key}>
                     <div className="flex justify-between mb-1">
-                      <span className="text-[#434852] font-medium">{m.label}</span>
-                      <span className="font-mono font-extrabold text-[#1E2229] tabular-nums">
+                      <span className="text-foreground font-medium">{m.label}</span>
+                      <span className="font-mono font-extrabold text-foreground tabular-nums">
                         {val}%
                       </span>
                     </div>
-                    <div className="h-2 rounded-full bg-[#EFE9DE] overflow-hidden">
+                    <div className="h-2 rounded-full bg-muted overflow-hidden">
                       <div
                         className={`h-full rounded-full transition-all duration-500 ${barColor}`}
                         style={{ width: `${val}%` }}
@@ -717,9 +717,9 @@ export function CallLabPanel({
           </div>
 
           {roomState.detectedTactics.length > 0 && (
-            <div className="rounded-2xl border border-[#C85A32]/30 bg-[#FDF1EC] p-3.5 space-y-1.5 text-xs">
-              <div className="font-extrabold text-[#C85A32]">Thủ đoạn AI vừa bắt được:</div>
-              <ul className="space-y-1 text-[#434852] list-disc pl-4 font-medium">
+            <div className="rounded-2xl border border-primary/30 bg-accent p-3.5 space-y-1.5 text-xs">
+              <div className="font-extrabold text-primary">Thủ đoạn AI vừa bắt được:</div>
+              <ul className="space-y-1 text-foreground list-disc pl-4 font-medium">
                 {roomState.detectedTactics.map((t, i) => (
                   <li key={i}>{t}</li>
                 ))}
@@ -731,32 +731,32 @@ export function CallLabPanel({
         {/* RIGHT: GUARDIAN PHONE */}
         <div
           className={`lg:col-span-4 phone-bezel rounded-[2.6rem] p-4 flex flex-col justify-between min-h-[610px] transition ${
-            roomState.status === 'LOCKDOWN' ? 'ring-4 ring-[#B91C1C]/35' : ''
+            roomState.status === 'LOCKDOWN' ? 'ring-4 ring-destructive/35' : ''
           } ${guardianShaking ? 'anim-phone-shake' : ''}`}
         >
-          <div className="flex items-center justify-between px-2 pb-2.5 text-[11px] font-mono font-bold text-[#5A616D]">
+          <div className="flex items-center justify-between px-2 pb-2.5 text-[11px] font-mono font-bold text-muted-foreground">
             <span>21:25</span>
-            <div className="w-20 h-4 rounded-full bg-[#20242B]" />
+            <div className="w-20 h-4 rounded-full bg-foreground" />
             <span>Wi-Fi • 94%</span>
           </div>
 
-          <div className="flex items-center justify-between pb-3 border-b border-[#EFE9DE]">
-            <div className="flex items-center gap-2 font-extrabold text-xs text-[#1E2229]">
-              <div className="w-7 h-7 rounded-lg bg-[#EDF2F9] text-[#264673] flex items-center justify-center">
+          <div className="flex items-center justify-between pb-3 border-b border-border">
+            <div className="flex items-center gap-2 font-extrabold text-xs text-foreground">
+              <div className="w-7 h-7 rounded-lg bg-secondary text-primary flex items-center justify-center">
                 <Users className="w-4 h-4" />
               </div>
               <div>
                 <div>MÁY CỦA CON</div>
-                <div className="text-[11px] font-medium text-[#5A616D]">Người Bảo Hộ</div>
+                <div className="text-[11px] font-medium text-muted-foreground">Người Bảo Hộ</div>
               </div>
             </div>
             <span
               className={`px-2.5 py-1 rounded-full text-[11px] font-extrabold ${
                 roomState.status === 'LOCKDOWN'
-                  ? 'bg-[#B91C1C] text-white animate-pulse'
+                  ? 'bg-destructive text-destructive-foreground animate-pulse'
                   : roomState.status === 'BLOCKED_SAFE'
-                    ? 'bg-[#EBF5F2] text-[#2E6F5E]'
-                    : 'bg-[#EDF2F9] text-[#264673]'
+                    ? 'bg-success text-success-foreground'
+                    : 'bg-secondary text-primary'
               }`}
             >
               {roomState.status === 'LOCKDOWN'
@@ -769,40 +769,40 @@ export function CallLabPanel({
 
           {roomState.status === 'LOCKDOWN' && roomState.pendingTransfer ? (
             <div className="flex-1 flex flex-col justify-between py-4 space-y-4 anim-fade-up">
-              <div className="rounded-2xl border-2 border-red-300 bg-red-50 p-4 space-y-3">
+              <div className="rounded-2xl border-2 border-destructive/30 bg-destructive/10 p-4 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1 text-xs font-extrabold uppercase text-[#B91C1C]">
+                  <span className="inline-flex items-center gap-1 text-xs font-extrabold uppercase text-destructive">
                     <BellRing className="w-3.5 h-3.5" /> Yêu Cầu Đồng Duyệt
                   </span>
-                  <span className="px-2 py-0.5 rounded-full bg-[#B91C1C] text-white font-mono text-xs font-bold">
+                  <span className="px-2 py-0.5 rounded-full bg-destructive text-destructive-foreground font-mono text-xs font-bold">
                     {roomState.riskScore}/100
                   </span>
                 </div>
-                <h3 className="font-extrabold text-base text-[#1E2229]">
+                <h3 className="font-extrabold text-base text-foreground">
                   Mẹ có nguy cơ bị lừa chuyển tiền!
                 </h3>
-                <div className="space-y-2 text-xs bg-white rounded-xl p-3 border border-red-200/80 shadow-2xs">
+                <div className="space-y-2 text-xs bg-card rounded-xl p-3 border border-destructive/20 shadow-2xs">
                   <div className="flex justify-between gap-2">
-                    <span className="text-[#5A616D]">Số tiền tạm giữ:</span>
-                    <strong className="text-[#B91C1C] font-mono text-sm">
+                    <span className="text-muted-foreground">Số tiền tạm giữ:</span>
+                    <strong className="text-destructive font-mono text-sm">
                       {roomState.pendingTransfer.amountVnd.toLocaleString('vi-VN')}₫
                     </strong>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <span className="text-[#5A616D]">STK đích:</span>
-                    <strong className="text-right text-[#1E2229]">
+                    <span className="text-muted-foreground">STK đích:</span>
+                    <strong className="text-right text-foreground">
                       {roomState.pendingTransfer.targetAccount}
                     </strong>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <span className="text-[#5A616D]">Lý do AI chặn:</span>
-                    <strong className="text-right text-[#8F6217]">
+                    <span className="text-muted-foreground">Lý do AI chặn:</span>
+                    <strong className="text-right text-warning-foreground">
                       {roomState.pendingTransfer.reason}
                     </strong>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <span className="text-[#5A616D]">Hạ nhiệt còn:</span>
-                    <strong className="font-mono text-[#B91C1C]">{coolOffText}</strong>
+                    <span className="text-muted-foreground">Hạ nhiệt còn:</span>
+                    <strong className="font-mono text-destructive">{coolOffText}</strong>
                   </div>
                 </div>
               </div>
@@ -810,14 +810,14 @@ export function CallLabPanel({
               <div className="space-y-2.5">
                 <button
                   onClick={() => handleGuardianDecision('block')}
-                  className="btn-shimmer w-full py-3.5 rounded-xl bg-[#B91C1C] hover:bg-[#991B1B] text-white font-extrabold text-xs shadow-lg shadow-red-600/25 cursor-pointer transition inline-flex items-center justify-center gap-2"
+                  className="btn-shimmer w-full py-3.5 rounded-xl bg-destructive hover:bg-destructive/90 text-destructive-foreground font-extrabold text-xs shadow-lg shadow-destructive/25 cursor-pointer transition inline-flex items-center justify-center gap-2"
                 >
                   <ShieldAlert className="w-4 h-4" />
                   CHẶN GIAO DỊCH &amp; GỌI MẸ
                 </button>
                 <button
                   onClick={() => handleGuardianDecision('approve')}
-                  className="w-full py-2.5 rounded-xl border border-[#E5DDD0] bg-[#F9F6F0] hover:bg-[#EFE9DE] text-[#434852] font-bold text-xs cursor-pointer transition"
+                  className="w-full py-2.5 rounded-xl border border-border bg-background hover:bg-muted text-foreground font-bold text-xs cursor-pointer transition"
                 >
                   Đã gọi xác minh — Giao dịch an toàn
                 </button>
@@ -825,39 +825,39 @@ export function CallLabPanel({
             </div>
           ) : roomState.status === 'BLOCKED_SAFE' || roomState.status === 'APPROVED' ? (
             <div className="flex-1 flex flex-col items-center justify-center text-center p-5 space-y-3 anim-fade-up">
-              <div className="w-16 h-16 rounded-full bg-[#EBF5F2] text-[#2E6F5E] flex items-center justify-center">
+              <div className="w-16 h-16 rounded-full bg-success text-success-foreground flex items-center justify-center">
                 <CheckCircle2 className="w-9 h-9" />
               </div>
-              <div className="font-extrabold text-base text-[#2E6F5E]">
+              <div className="font-extrabold text-base text-success-foreground">
                 {roomState.status === 'BLOCKED_SAFE'
                   ? 'Đã Chặn Thành Công!'
                   : 'Đã Xác Minh & Mở Khóa'}
               </div>
-              <p className="text-xs text-[#5A616D] leading-relaxed font-medium">
+              <p className="text-xs text-muted-foreground leading-relaxed font-medium">
                 {roomState.resolutionMessage}
               </p>
             </div>
           ) : (
             <div className="flex-1 flex flex-col justify-between py-4 space-y-4">
               <div className="flex flex-col items-center text-center space-y-3 pt-4">
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#EDF2F9] to-[#FDF1EC] border border-[#E5DDD0] flex items-center justify-center text-[#264673]">
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-secondary to-accent border border-border flex items-center justify-center text-primary">
                   <ShieldCheck className="w-8 h-8" />
                 </div>
-                <div className="font-extrabold text-sm text-[#1E2229]">
+                <div className="font-extrabold text-sm text-foreground">
                   Khiên Gia Đình Đang Trực Chiến
                 </div>
-                <p className="text-xs text-[#5A616D] leading-relaxed px-2">
+                <p className="text-xs text-muted-foreground leading-relaxed px-2">
                   Tự động yêu cầu đồng duyệt khi chuyển vượt ngưỡng tới STK lạ hoặc cuộc gọi có
                   rủi ro &ge; 75/100.
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-[#E5DDD0] bg-[#F9F6F0] p-3.5 space-y-2.5 text-xs">
+              <div className="rounded-2xl border border-border bg-background p-3.5 space-y-2.5 text-xs">
                 <div className="flex items-center justify-between">
-                  <span className="font-extrabold text-[#264673] inline-flex items-center gap-1.5">
+                  <span className="font-extrabold text-primary inline-flex items-center gap-1.5">
                     <SlidersHorizontal className="w-3.5 h-3.5" /> Ngưỡng đồng duyệt
                   </span>
-                  <span className="font-mono font-extrabold text-[#C85A32]">
+                  <span className="font-mono font-extrabold text-primary">
                     {roomState.thresholdVnd.toLocaleString('vi-VN')}₫
                   </span>
                 </div>
@@ -868,20 +868,20 @@ export function CallLabPanel({
                   step={1_000_000}
                   value={Math.min(30_000_000, roomState.thresholdVnd)}
                   onChange={(e) => handleThresholdChange(Number(e.target.value))}
-                  className="w-full accent-[#264673] cursor-pointer"
+                  className="w-full accent-primary cursor-pointer"
                 />
-                <div className="flex justify-between text-[11px] font-mono text-[#737882]">
+                <div className="flex justify-between text-[11px] font-mono text-muted-foreground">
                   <span>1 triệu</span>
                   <span>15 triệu</span>
                   <span>30 triệu</span>
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#2E6F5E]/25 bg-[#EBF5F2] p-3.5 text-left text-xs space-y-1">
-                <div className="font-extrabold text-[#2E6F5E] inline-flex items-center gap-1.5">
+              <div className="rounded-2xl border border-success-foreground/25 bg-success p-3.5 text-left text-xs space-y-1">
+                <div className="font-extrabold text-success-foreground inline-flex items-center gap-1.5">
                   <Lock className="w-3.5 h-3.5" /> Privacy-by-Design
                 </div>
-                <p className="text-[#345B51] leading-relaxed">
+                <p className="text-success-foreground leading-relaxed">
                   Không nghe lén hội thoại riêng tư — chỉ gửi thẻ báo động khi AI phát hiện nguy
                   cơ mất tiền.
                 </p>
@@ -889,9 +889,9 @@ export function CallLabPanel({
             </div>
           )}
 
-          <div className="pt-3 border-t border-[#EFE9DE] flex items-center justify-between text-xs text-[#5A616D]">
+          <div className="pt-3 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
             <span>Phòng: {ROOM_ID}</span>
-            <span className="font-mono font-bold text-[#2E6F5E]">● Realtime</span>
+            <span className="font-mono font-bold text-success-foreground">● Realtime</span>
           </div>
         </div>
       </section>

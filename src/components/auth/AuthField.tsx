@@ -18,13 +18,13 @@ export function AuthField({ field, value, error, onChange }: AuthFieldProps) {
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between">
-        <label htmlFor={inputId} className="text-sm font-semibold text-[#1e2229]">
+        <label htmlFor={inputId} className="text-sm font-semibold text-foreground">
           {field.label}
         </label>
         {field.action ? (
           <Link
             href={field.action.href}
-            className="text-xs font-medium text-[#777d86] transition hover:text-[#264673]"
+            className="text-xs font-medium text-muted-foreground transition hover:text-primary"
           >
             {field.action.label}
           </Link>
@@ -43,10 +43,10 @@ export function AuthField({ field, value, error, onChange }: AuthFieldProps) {
         aria-invalid={Boolean(error)}
         aria-describedby={error ? errorId : undefined}
         onChange={(event) => onChange(field.name, event.target.value)}
-        className="h-11 rounded-xl border-[#e5ddd0] bg-white px-3 text-sm focus-visible:border-[#264673] focus-visible:ring-[#264673]/20"
+        className="h-11 rounded-xl border-input bg-card px-3 text-sm focus-visible:border-ring focus-visible:ring-ring/20"
       />
       {error ? (
-        <p id={errorId} role="alert" className="text-sm font-medium text-[#b91c1c]">
+        <p id={errorId} role="alert" className="text-sm font-medium text-destructive">
           {error}
         </p>
       ) : null}

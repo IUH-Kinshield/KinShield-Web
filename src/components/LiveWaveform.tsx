@@ -20,6 +20,7 @@ export function LiveWaveform({ active, riskScore }: LiveWaveformProps) {
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
+    const theme = getComputedStyle(canvas);
 
     let rafId = 0;
     let phase = 0;
@@ -42,15 +43,23 @@ export function LiveWaveform({ active, riskScore }: LiveWaveformProps) {
 
       const { active: isLive, riskScore: score } = stateRef.current;
       const stroke =
-        score >= 75 ? '#B91C1C' : score >= 55 ? '#D49A3A' : isLive ? '#264673' : '#2E6F5E';
+        score >= 75
+          ? theme.getPropertyValue('--destructive').trim()
+          : score >= 55
+            ? theme.getPropertyValue('--warning-foreground').trim()
+            : isLive
+              ? theme.getPropertyValue('--primary').trim()
+              : theme.getPropertyValue('--success-foreground').trim();
 
       // Subtle center baseline
       ctx.beginPath();
       ctx.moveTo(0, h / 2);
       ctx.lineTo(w, h / 2);
-      ctx.strokeStyle = 'rgba(38, 70, 115, 0.1)';
+      ctx.strokeStyle = theme.getPropertyValue('--border').trim();
+      ctx.globalAlpha = 0.35;
       ctx.lineWidth = 1;
       ctx.stroke();
+      ctx.globalAlpha = 1;
 
       // Primary wave
       const amp = isLive ? 6 + (score / 100) * 12 : 2.5;

@@ -203,7 +203,7 @@ export function AuthForm({ flow }: AuthFormProps) {
           type="submit"
           size="lg"
           disabled={isPending}
-          className="h-11 w-full rounded-xl bg-[#264673] font-bold text-white hover:bg-[#1c3559]"
+          className="h-11 w-full rounded-xl bg-primary font-bold text-primary-foreground hover:bg-primary/90"
         >
           {isPending ? pendingLabels[flow] : config.submitLabel}
         </Button>
@@ -212,7 +212,7 @@ export function AuthForm({ flow }: AuthFormProps) {
           <p
             role="status"
             aria-live="polite"
-            className="rounded-xl border border-[#2e6f5e]/20 bg-[#ebf5f2] px-4 py-3 text-sm leading-6 text-[#245848]"
+            className="rounded-xl border border-success-foreground/20 bg-success px-4 py-3 text-sm leading-6 text-success-foreground"
           >
             {notice}
           </p>
@@ -223,7 +223,7 @@ export function AuthForm({ flow }: AuthFormProps) {
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-semibold text-[#264673] underline-offset-4 transition hover:text-[#c85a32] hover:underline"
+              className="text-sm font-semibold text-primary underline-offset-4 transition hover:text-accent-foreground hover:underline"
             >
               {link.label}
             </Link>

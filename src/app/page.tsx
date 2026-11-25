@@ -97,24 +97,24 @@ export default function FamilyLandingPage() {
   const currentPreview = HERO_PREVIEW_STEPS[previewStep];
 
   return (
-    <div className="min-h-screen viet-craft-bg text-[#1E2229]">
+    <div className="min-h-screen viet-craft-bg text-foreground">
       <Navbar />
 
       <main className="max-w-5xl mx-auto px-6 py-14 sm:py-20 space-y-24 pb-24">
         {/* ==================== AIRY EDITORIAL HERO ==================== */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7 space-y-7">
-            <div className="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-[#C85A32]">
-              <span className="w-6 h-px bg-[#C85A32]" />
+            <div className="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-primary">
+              <span className="w-6 h-px bg-primary" />
               KinShield • MoMo TechDay 2026
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold leading-[1.1] text-[#1E2229]">
-              Giữ bình yên cho <span className="text-[#264673]">cha mẹ</span> trong{' '}
-              <span className="text-[#C85A32]">30 giây chí mạng.</span>
+            <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold leading-[1.1] text-foreground">
+              Giữ bình yên cho <span className="text-primary">cha mẹ</span> trong{' '}
+              <span className="text-primary">30 giây chí mạng.</span>
             </h1>
 
-            <p className="text-base sm:text-lg text-[#5A616D] leading-relaxed max-w-lg">
+            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-lg">
               AI bắt bài thao túng, cất tiếng cảnh báo tiếng Việt và mời con cái đồng duyệt trước
               khi tiền rời ví.
             </p>
@@ -122,7 +122,7 @@ export default function FamilyLandingPage() {
             <div className="flex flex-wrap items-center gap-4 pt-1">
               <Link
                 href="/lab"
-                className="btn-shimmer inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-[#264673] hover:bg-[#1C3559] text-white font-bold text-sm shadow-lg shadow-[#264673]/20 transition hover:-translate-y-0.5"
+                className="btn-shimmer inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-sm shadow-lg shadow-primary/20 transition hover:-translate-y-0.5"
               >
                 <FlaskConical className="w-4 h-4" />
                 Mở Phòng Lab
@@ -130,7 +130,7 @@ export default function FamilyLandingPage() {
               </Link>
               <a
                 href="#layers"
-                className="text-sm font-bold text-[#5A616D] hover:text-[#264673] transition px-2 py-2"
+                className="text-sm font-bold text-muted-foreground hover:text-primary transition px-2 py-2"
               >
                 Xem 3 lớp bảo vệ
               </a>
@@ -140,15 +140,15 @@ export default function FamilyLandingPage() {
           {/* Right Minimal Phone Showcase */}
           <div className="lg:col-span-5 flex flex-col items-center">
             <div className="w-full max-w-sm space-y-3.5">
-              <div className="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-white/90 border border-[#E5DDD0]">
+              <div className="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-card/90 border border-border">
                 {HERO_PREVIEW_STEPS.map((st) => (
                   <button
                     key={st.id}
                     onClick={() => setPreviewStep(st.id)}
                     className={`py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                       previewStep === st.id
-                        ? 'bg-[#264673] text-white'
-                        : 'text-[#5A616D] hover:text-[#1E2229]'
+                        ? 'bg-primary text-primary-foreground'
+                        : 'text-muted-foreground hover:text-foreground'
                     }`}
                   >
                     {st.tab}
@@ -157,25 +157,25 @@ export default function FamilyLandingPage() {
               </div>
 
               <div className="phone-bezel rounded-[2.5rem] p-4">
-                <div className="flex items-center justify-between px-2 pb-3 text-[11px] font-mono text-[#5A616D]">
+                <div className="flex items-center justify-between px-2 pb-3 text-[11px] font-mono text-muted-foreground">
                   <span>21:30</span>
-                  <div className="w-16 h-3.5 rounded-full bg-[#20242B]" />
+                  <div className="w-16 h-3.5 rounded-full bg-foreground" />
                   <span>5G</span>
                 </div>
 
                 <div
                   key={currentPreview.id}
-                  className="rounded-3xl bg-[#F9F6F0] border border-[#E5DDD0] p-5 space-y-5 min-h-[280px] flex flex-col justify-between anim-fade-up"
+                  className="rounded-3xl bg-background border border-border p-5 space-y-5 min-h-[280px] flex flex-col justify-between anim-fade-up"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
                       <div
                         className={`w-9 h-9 rounded-xl flex items-center justify-center ${
                           currentPreview.tone === 'danger'
-                            ? 'bg-[#B91C1C] text-white'
+                            ? 'bg-destructive text-destructive-foreground'
                             : currentPreview.tone === 'safe'
-                              ? 'bg-[#2E6F5E] text-white'
-                              : 'bg-[#FCF6E8] text-[#8F6217]'
+                              ? 'bg-success-foreground text-primary-foreground'
+                              : 'bg-warning text-warning-foreground'
                         }`}
                       >
                         {currentPreview.tone === 'danger' ? (
@@ -186,17 +186,17 @@ export default function FamilyLandingPage() {
                           <PhoneIncoming className="w-4 h-4" />
                         )}
                       </div>
-                      <span className="text-xs font-extrabold text-[#1E2229]">
+                      <span className="text-xs font-extrabold text-foreground">
                         {currentPreview.status}
                       </span>
                     </div>
                     <span
                       className={`px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${
                         currentPreview.tone === 'danger'
-                          ? 'bg-[#B91C1C] text-white'
+                          ? 'bg-destructive text-destructive-foreground'
                           : currentPreview.tone === 'safe'
-                            ? 'bg-[#EBF5F2] text-[#2E6F5E]'
-                            : 'bg-[#FCF6E8] text-[#8F6217]'
+                            ? 'bg-success text-success-foreground'
+                            : 'bg-warning text-warning-foreground'
                       }`}
                     >
                       {currentPreview.badge}
@@ -206,10 +206,10 @@ export default function FamilyLandingPage() {
                   <div
                     className={`rounded-2xl p-4 space-y-2 ${
                       currentPreview.tone === 'danger'
-                        ? 'bg-[#B91C1C] text-white'
+                        ? 'bg-destructive text-destructive-foreground'
                         : currentPreview.tone === 'safe'
-                          ? 'bg-[#EBF5F2] text-[#1E2229]'
-                          : 'bg-white text-[#1E2229] border border-[#E5DDD0]'
+                          ? 'bg-success text-foreground'
+                          : 'bg-card text-foreground border border-border'
                     }`}
                   >
                     <p className="text-sm font-semibold leading-relaxed">{currentPreview.quote}</p>
@@ -230,11 +230,11 @@ export default function FamilyLandingPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between text-[11px] font-semibold text-[#5A616D]">
-                    <span className="inline-flex items-center gap-1 text-[#2E6F5E]">
+                  <div className="flex items-center justify-between text-[11px] font-semibold text-muted-foreground">
+                    <span className="inline-flex items-center gap-1 text-success-foreground">
                       <Lock className="w-3.5 h-3.5" /> Không lưu ghi âm
                     </span>
-                    <Link href="/lab" className="text-[#264673] font-bold hover:underline">
+                    <Link href="/lab" className="text-primary font-bold hover:underline">
                       Chạy thử →
                     </Link>
                   </div>
@@ -247,34 +247,34 @@ export default function FamilyLandingPage() {
         {/* ==================== 3 LAYERS (QUIET BENTO) ==================== */}
         <section id="layers" className="space-y-8">
           <div className="flex items-end justify-between gap-4">
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#1E2229]">
+            <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
               Ba lớp chắn trước khi mất tiền.
             </h2>
-            <span className="hidden sm:inline text-xs font-mono text-[#5A616D]">
+            <span className="hidden sm:inline text-xs font-mono text-muted-foreground">
               X-RAY • VOICE • CO-SIGN
             </span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div className="lg:col-span-6 rounded-3xl bg-[#264673] text-white p-8 flex flex-col justify-between gap-10 shadow-xl shadow-[#264673]/15">
+            <div className="lg:col-span-6 rounded-3xl bg-primary text-primary-foreground p-8 flex flex-col justify-between gap-10 shadow-xl shadow-primary/15">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold tracking-widest uppercase text-[#F2D194]">
+                <span className="text-xs font-bold tracking-widest uppercase text-primary-foreground">
                   Lớp 03 • Đột phá
                 </span>
-                <HeartHandshake className="w-5 h-5 text-[#F2D194]" />
+                <HeartHandshake className="w-5 h-5 text-primary-foreground" />
               </div>
               <div className="space-y-3">
                 <h3 className="text-2xl sm:text-3xl font-bold font-serif">
                   Hạ nhiệt 3 phút &amp; Con đồng duyệt
                 </h3>
-                <p className="text-sm text-slate-200 leading-relaxed max-w-md">
+                <p className="text-sm text-primary-foreground/90 leading-relaxed max-w-md">
                   Tạm đóng băng giao dịch lớn tới STK lạ và báo ngay sang điện thoại con để bấm chặn
                   từ xa.
                 </p>
               </div>
               <Link
                 href="/lab"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F2D194] hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-primary-foreground hover:underline"
               >
                 Thử trong Phòng Lab <ArrowRight className="w-3.5 h-3.5" />
               </Link>
@@ -282,13 +282,13 @@ export default function FamilyLandingPage() {
 
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div className="craft-card rounded-3xl p-7 flex flex-col justify-between gap-8">
-                <div className="w-10 h-10 rounded-xl bg-[#FDF1EC] text-[#C85A32] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-accent text-primary flex items-center justify-center">
                   <Volume2 className="w-5 h-5" />
                 </div>
                 <div className="space-y-2">
-                  <div className="text-xs font-mono font-bold text-[#C85A32]">LỚP 02 • LIVE</div>
+                  <div className="text-xs font-mono font-bold text-primary">LỚP 02 • LIVE</div>
                   <h3 className="font-extrabold text-lg">Giọng nói can thiệp</h3>
-                  <p className="text-sm text-[#5A616D] leading-relaxed">
+                  <p className="text-sm text-muted-foreground leading-relaxed">
                     Bắt bài thao túng tâm lý ngay trong cuộc gọi và cất tiếng Việt ngăn đọc OTP.
                   </p>
                 </div>
@@ -296,15 +296,15 @@ export default function FamilyLandingPage() {
 
               <Link
                 href="/lab?mode=xray"
-                className="craft-card rounded-3xl p-7 flex flex-col justify-between gap-8 hover:border-[#264673] transition"
+                className="craft-card rounded-3xl p-7 flex flex-col justify-between gap-8 hover:border-primary transition"
               >
-                <div className="w-10 h-10 rounded-xl bg-[#FCF6E8] text-[#8F6217] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-warning text-warning-foreground flex items-center justify-center">
                   <ScanSearch className="w-5 h-5" />
                 </div>
                 <div className="space-y-2">
-                  <div className="text-xs font-mono font-bold text-[#8F6217]">LỚP 01 • LIVE</div>
+                  <div className="text-xs font-mono font-bold text-warning-foreground">LỚP 01 • LIVE</div>
                   <h3 className="font-extrabold text-lg">Soi 1 chạm X-Ray →</h3>
-                  <p className="text-sm text-[#5A616D] leading-relaxed">
+                  <p className="text-sm text-muted-foreground leading-relaxed">
                     Quét ảnh chat Zalo, bill giả, VietQR và link mới tạo chưa có trong blacklist.
                   </p>
                 </div>
@@ -316,10 +316,10 @@ export default function FamilyLandingPage() {
         {/* ==================== QUIET AUDIENCE TABS ==================== */}
         <section id="for-who" className="craft-card rounded-[2rem] p-8 sm:p-12 space-y-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="text-xs font-bold tracking-widest uppercase text-[#C85A32]">
+            <div className="text-xs font-bold tracking-widest uppercase text-primary">
               Thiết kế vì con người
             </div>
-            <div className="inline-flex rounded-2xl bg-[#F9F6F0] border border-[#E5DDD0] p-1 gap-1 text-xs font-bold">
+            <div className="inline-flex rounded-2xl bg-background border border-border p-1 gap-1 text-xs font-bold">
               {(
                 [
                   { id: 'parents', label: 'Cha Mẹ' },
@@ -332,8 +332,8 @@ export default function FamilyLandingPage() {
                   onClick={() => setAudience(t.id)}
                   className={`px-4 py-2 rounded-xl transition cursor-pointer ${
                     audience === t.id
-                      ? 'bg-[#264673] text-white'
-                      : 'text-[#5A616D] hover:text-[#1E2229]'
+                      ? 'bg-primary text-primary-foreground'
+                      : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
                   {t.label}
@@ -347,28 +347,28 @@ export default function FamilyLandingPage() {
             className="grid grid-cols-1 md:grid-cols-12 gap-8 items-end anim-fade-up"
           >
             <div className="md:col-span-8 space-y-3">
-              <h2 className="text-2xl sm:text-4xl font-bold text-[#1E2229] leading-tight">
+              <h2 className="text-2xl sm:text-4xl font-bold text-foreground leading-tight">
                 {currentTab.title}
               </h2>
-              <p className="text-base text-[#5A616D] leading-relaxed max-w-xl">{currentTab.desc}</p>
+              <p className="text-base text-muted-foreground leading-relaxed max-w-xl">{currentTab.desc}</p>
             </div>
-            <div className="md:col-span-4 md:text-right border-t md:border-t-0 md:border-l border-[#E5DDD0] pt-4 md:pt-0 md:pl-8">
-              <div className="text-4xl font-extrabold font-mono text-[#264673]">
+            <div className="md:col-span-4 md:text-right border-t md:border-t-0 md:border-l border-border pt-4 md:pt-0 md:pl-8">
+              <div className="text-4xl font-extrabold font-mono text-primary">
                 {currentTab.stat}
               </div>
-              <div className="text-xs text-[#5A616D] mt-1">{currentTab.statLabel}</div>
+              <div className="text-xs text-muted-foreground mt-1">{currentTab.statLabel}</div>
             </div>
           </div>
         </section>
 
         {/* ==================== MINIMAL CLOSING CTA ==================== */}
         <section className="text-center space-y-6 py-4">
-          <h2 className="text-3xl sm:text-4xl font-bold text-[#1E2229]">
+          <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
             Trải nghiệm trực tiếp giữa Máy Mẹ &amp; Máy Con.
           </h2>
           <Link
             href="/lab"
-            className="btn-shimmer inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-[#C85A32] hover:bg-[#AD4824] text-white font-extrabold text-sm shadow-lg shadow-[#C85A32]/20 transition hover:-translate-y-0.5"
+            className="btn-shimmer inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold text-sm shadow-lg shadow-primary/20 transition hover:-translate-y-0.5"
           >
             Mở Phòng Lab KinShield
             <ArrowRight className="w-4 h-4" />
@@ -376,7 +376,7 @@ export default function FamilyLandingPage() {
         </section>
       </main>
 
-      <footer className="border-t border-[#E5DDD0]/80 py-6 text-center text-xs text-[#5A616D]">
+      <footer className="border-t border-border/80 py-6 text-center text-xs text-muted-foreground">
         KinShield • MoMo TechDay 2026
       </footer>
     </div>
