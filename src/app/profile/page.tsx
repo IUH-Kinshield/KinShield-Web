@@ -11,19 +11,20 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { useCurrentUser } from "@/hooks/use-auth";
+import { useCurrentUser, useLogout } from "@/hooks/use-auth";
 import { isUnauthorizedProfileError } from "@/lib/profile-state";
 
 export default function ProfilePage() {
   const router = useRouter();
   const query = useCurrentUser();
+  const logoutMutation = useLogout();
   const unauthorized = query.isError && isUnauthorizedProfileError(query.error);
 
   useEffect(() => {
-    if (unauthorized) {
+    if (unauthorized || logoutMutation.isSuccess) {
       router.replace("/auth");
     }
-  }, [router, unauthorized]);
+  }, [logoutMutation.isSuccess, router, unauthorized]);
 
   if (query.isPending || unauthorized) {
     return (
@@ -115,6 +116,14 @@ export default function ProfilePage() {
                 </dd>
               </div>
             </dl>
+            <Button
+              variant="destructive"
+              className="mt-6 h-11 w-full rounded-xl font-bold"
+              disabled={logoutMutation.isPending}
+              onClick={() => logoutMutation.mutate()}
+            >
+              {logoutMutation.isPending ? "Đang đăng xuất..." : "Đăng xuất"}
+            </Button>
           </CardContent>
         </Card>
       </section>
