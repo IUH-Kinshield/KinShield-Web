@@ -29,15 +29,15 @@ function LabContent() {
   }, []);
 
   return (
-    <div className="min-h-screen viet-craft-bg text-[#1E2229] pb-16">
+    <div className="min-h-screen viet-craft-bg text-foreground pb-16">
       <Navbar
         rightSlot={
           <div className="flex items-center gap-2 text-xs">
             <span
               className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl font-bold border ${
                 connected
-                  ? 'bg-[#EBF5F2] text-[#2E6F5E] border-[#2E6F5E]/25'
-                  : 'bg-red-50 text-[#B91C1C] border-red-200'
+                  ? 'bg-success text-success-foreground border-success-foreground/25'
+                  : 'bg-destructive/10 text-destructive border-destructive/25'
               }`}
             >
               {connected ? <Wifi className="w-3.5 h-3.5" /> : <WifiOff className="w-3.5 h-3.5" />}
@@ -47,8 +47,8 @@ function LabContent() {
               onClick={() => setVoiceEnabled((v) => !v)}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border font-bold cursor-pointer transition ${
                 voiceEnabled
-                  ? 'border-[#C85A32]/30 bg-[#FDF1EC] text-[#C85A32]'
-                  : 'border-[#E5DDD0] bg-white text-[#5A616D]'
+                  ? 'border-primary/30 bg-accent text-primary'
+                  : 'border-border bg-card text-muted-foreground'
               }`}
             >
               {voiceEnabled ? (
@@ -66,22 +66,22 @@ function LabContent() {
         {/* Lab Hero + Mode Switcher */}
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#C85A32]">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-primary">
               <FlaskConical className="w-3.5 h-3.5" />
               KinShield Lab • Kiểm Thử 3 Lớp Bảo Vệ
             </div>
-            <h1 className="text-3xl sm:text-4xl font-bold text-[#1E2229]">
+            <h1 className="text-3xl sm:text-4xl font-bold text-foreground">
               Phòng Lab Thử Nghiệm Trực Tiếp
             </h1>
           </div>
 
-          <div className="inline-flex rounded-2xl border border-[#E5DDD0] bg-white/90 p-1 gap-1 text-xs font-bold shadow-2xs">
+          <div className="inline-flex rounded-2xl border border-border bg-card/90 p-1 gap-1 text-xs font-bold shadow-2xs">
             <button
               onClick={() => setMode('call')}
               className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl transition cursor-pointer ${
                 mode === 'call'
-                  ? 'bg-[#264673] text-white shadow-xs'
-                  : 'text-[#5A616D] hover:text-[#1E2229]'
+                  ? 'bg-primary text-primary-foreground shadow-xs'
+                  : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               <PhoneCall className="w-3.5 h-3.5" />
@@ -91,8 +91,8 @@ function LabContent() {
               onClick={() => setMode('xray')}
               className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl transition cursor-pointer ${
                 mode === 'xray'
-                  ? 'bg-[#264673] text-white shadow-xs'
-                  : 'text-[#5A616D] hover:text-[#1E2229]'
+                  ? 'bg-primary text-primary-foreground shadow-xs'
+                  : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               <ScanSearch className="w-3.5 h-3.5" />

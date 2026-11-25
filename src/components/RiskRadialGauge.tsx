@@ -14,14 +14,18 @@ export function RiskRadialGauge({ score, level }: RiskRadialGaugeProps) {
   const offset = circumference - (clamped / 100) * circumference;
 
   const strokeColor =
-    clamped >= 75 ? '#B91C1C' : clamped >= 55 ? '#D49A3A' : '#2E6F5E';
+    clamped >= 75
+      ? 'var(--destructive)'
+      : clamped >= 55
+        ? 'var(--warning-foreground)'
+        : 'var(--success-foreground)';
 
   const pillClass =
     level === 'LOCKDOWN' || level === 'BLOCK'
-      ? 'bg-red-50 text-[#B91C1C] border-red-200'
+      ? 'bg-destructive/10 text-destructive border-destructive/25'
       : level === 'WARN'
-        ? 'bg-[#FCF6E8] text-[#8F6217] border-[#D49A3A]/40'
-        : 'bg-[#EBF5F2] text-[#2E6F5E] border-[#2E6F5E]/25';
+        ? 'bg-warning text-warning-foreground border-warning-foreground/40'
+        : 'bg-success text-success-foreground border-success-foreground/25';
 
   return (
     <div className="flex items-center gap-4">
@@ -32,7 +36,7 @@ export function RiskRadialGauge({ score, level }: RiskRadialGaugeProps) {
             cy="64"
             r={radius}
             fill="none"
-            stroke="#EFE9DE"
+            stroke="var(--border)"
             strokeWidth="10"
           />
           <circle
@@ -55,7 +59,7 @@ export function RiskRadialGauge({ score, level }: RiskRadialGaugeProps) {
           >
             {clamped}
           </span>
-          <span className="text-[11px] font-semibold text-[#5A616D] mt-1">/ 100</span>
+          <span className="text-[11px] font-semibold text-muted-foreground mt-1">/ 100</span>
         </div>
       </div>
 
@@ -65,7 +69,7 @@ export function RiskRadialGauge({ score, level }: RiskRadialGaugeProps) {
         >
           {level}
         </span>
-        <div className="text-xs text-[#5A616D] leading-relaxed">
+        <div className="text-xs text-muted-foreground leading-relaxed">
           {clamped >= 90
             ? 'Xác định thao túng chí mạng — đã kích hoạt đóng băng & báo Con.'
             : clamped >= 75

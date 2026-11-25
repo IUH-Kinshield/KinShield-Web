@@ -216,12 +216,12 @@ export function XRayLabPanel({ onOpenCallTab }: XRayLabPanelProps) {
             onClick={() => selectSample(s)}
             className={`text-left px-4 py-3 rounded-2xl border-2 transition cursor-pointer flex items-center justify-between gap-2 ${
               activeSample === s.id
-                ? 'border-[#264673] bg-[#EDF2F9]/85'
-                : 'border-[#E5DDD0] bg-white hover:border-[#CFC4B2]'
+                ? 'border-primary bg-secondary/85'
+                : 'border-border bg-card hover:border-border'
             }`}
           >
             <span className="font-extrabold text-xs sm:text-sm truncate">{s.label}</span>
-            <span className="px-2 py-0.5 rounded bg-[#FDF1EC] text-[#C85A32] font-mono text-[11px] font-bold shrink-0">
+            <span className="px-2 py-0.5 rounded bg-accent text-primary font-mono text-[11px] font-bold shrink-0">
               {s.tag}
             </span>
           </button>
@@ -232,7 +232,7 @@ export function XRayLabPanel({ onOpenCallTab }: XRayLabPanelProps) {
         {/* Input */}
         <div className="lg:col-span-5 craft-card rounded-3xl p-5 space-y-4">
           <div className="space-y-1.5">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-[#5A616D]">
+            <label className="text-xs font-extrabold uppercase tracking-wider text-muted-foreground">
               Nội dung tin nhắn / Đoạn chat nghi ngờ
             </label>
             <textarea
@@ -243,12 +243,12 @@ export function XRayLabPanel({ onOpenCallTab }: XRayLabPanelProps) {
                 setActiveSample('custom');
               }}
               placeholder="Dán tin nhắn Zalo, SMS hoặc lời nhắn đòi chuyển tiền..."
-              className="w-full rounded-2xl border border-[#E5DDD0] bg-[#F9F6F0] p-3.5 text-sm leading-relaxed focus:outline-none focus:border-[#264673] focus:bg-white resize-none"
+              className="w-full rounded-2xl border border-border bg-background p-3.5 text-sm leading-relaxed focus:outline-none focus:border-primary focus:bg-card resize-none"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-[#5A616D]">
+            <label className="text-xs font-extrabold uppercase tracking-wider text-muted-foreground">
               Đường link cần soi (tùy chọn)
             </label>
             <input
@@ -258,11 +258,11 @@ export function XRayLabPanel({ onOpenCallTab }: XRayLabPanelProps) {
                 setActiveSample('custom');
               }}
               placeholder="https://m0mo-hoantien.xyz/..."
-              className="w-full rounded-xl border border-[#E5DDD0] bg-[#F9F6F0] px-3.5 py-2.5 text-xs font-mono focus:outline-none focus:border-[#264673] focus:bg-white"
+              className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-xs font-mono focus:outline-none focus:border-primary focus:bg-card"
             />
           </div>
 
-          <label className="block rounded-2xl border-2 border-dashed border-[#D8CEC0] hover:border-[#264673] bg-[#F9F6F0]/70 p-4 text-center cursor-pointer transition">
+          <label className="block rounded-2xl border-2 border-dashed border-border hover:border-primary bg-background/70 p-4 text-center cursor-pointer transition">
             <input
               type="file"
               accept="image/*"
@@ -275,19 +275,19 @@ export function XRayLabPanel({ onOpenCallTab }: XRayLabPanelProps) {
                 <img
                   src={imagePreview}
                   alt="Preview"
-                  className="max-h-36 mx-auto rounded-xl border border-[#E5DDD0] object-contain"
+                  className="max-h-36 mx-auto rounded-xl border border-border object-contain"
                 />
-                <div className="text-xs font-bold text-[#264673] inline-flex items-center gap-1">
+                <div className="text-xs font-bold text-primary inline-flex items-center gap-1">
                   <Upload className="w-3.5 h-3.5" /> Đổi ảnh khác ({imageFile?.name})
                 </div>
               </div>
             ) : (
               <div className="space-y-1.5 py-2">
-                <ImagePlus className="w-6 h-6 mx-auto text-[#264673]" />
-                <div className="text-xs font-bold text-[#1E2229]">
+                <ImagePlus className="w-6 h-6 mx-auto text-primary" />
+                <div className="text-xs font-bold text-foreground">
                   Tải ảnh chụp chat Zalo, ảnh Bill hoặc mã VietQR
                 </div>
-                <div className="text-[11px] text-[#5A616D]">
+                <div className="text-[11px] text-muted-foreground">
                   PNG / JPG tối đa 5MB • Tự giải mã VietQR EMVCo
                 </div>
               </div>
@@ -297,14 +297,14 @@ export function XRayLabPanel({ onOpenCallTab }: XRayLabPanelProps) {
           <button
             onClick={runScan}
             disabled={scanning}
-            className="btn-shimmer w-full py-3.5 rounded-2xl bg-[#264673] hover:bg-[#1C3559] disabled:opacity-60 text-white font-extrabold text-sm shadow-lg shadow-[#264673]/20 inline-flex items-center justify-center gap-2 cursor-pointer transition"
+            className="btn-shimmer w-full py-3.5 rounded-2xl bg-primary hover:bg-primary/90 disabled:opacity-60 text-primary-foreground font-extrabold text-sm shadow-lg shadow-primary/20 inline-flex items-center justify-center gap-2 cursor-pointer transition"
           >
             <ScanSearch className="w-4 h-4" />
             {scanning ? 'Đang soi 2 tầng (Core + AI)...' : 'Quét X-Ray Ngay'}
           </button>
 
           {error && (
-            <div className="rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-[#B91C1C] font-semibold">
+            <div className="rounded-xl border border-destructive/25 bg-destructive/10 p-3 text-xs text-destructive font-semibold">
               {error}
             </div>
           )}
@@ -314,27 +314,27 @@ export function XRayLabPanel({ onOpenCallTab }: XRayLabPanelProps) {
         <div className="lg:col-span-7 craft-card rounded-3xl p-6 min-h-[440px] flex flex-col justify-between space-y-5">
           {!result ? (
             <div className="flex-1 flex flex-col items-center justify-center text-center py-16 space-y-3">
-              <div className="w-14 h-14 rounded-2xl bg-[#EDF2F9] text-[#264673] flex items-center justify-center">
+              <div className="w-14 h-14 rounded-2xl bg-secondary text-primary flex items-center justify-center">
                 <Sparkles className="w-7 h-7" />
               </div>
-              <h2 className="text-xl font-bold text-[#1E2229]">
+              <h2 className="text-xl font-bold text-foreground">
                 Chọn 1 mẫu thử ở trên hoặc tải ảnh để soi
               </h2>
-              <p className="text-xs text-[#5A616D] max-w-md leading-relaxed">
+              <p className="text-xs text-muted-foreground max-w-md leading-relaxed">
                 Tầng 1 siêu tốc (&lt;50ms) kiểm tra typosquatting, link độc &amp; VietQR, sau
                 đó 4 AI Agent tổng hợp dấu hiệu và giải thích bằng tiếng Việt dễ hiểu.
               </p>
             </div>
           ) : (
             <div className="space-y-5 anim-fade-up">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#EFE9DE]">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border">
                 <RiskRadialGauge score={result.risk_score} level={result.level} />
                 <div className="text-left sm:text-right space-y-1 text-xs">
-                  <div className="font-mono text-[#5A616D]">Mã phiên: {result.id}</div>
-                  <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EDF2F9] text-[#264673] font-mono font-bold">
+                  <div className="font-mono text-muted-foreground">Mã phiên: {result.id}</div>
+                  <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary text-primary font-mono font-bold">
                     <Zap className="w-3.5 h-3.5" /> Tầng 1: {result.tier1.latencyMs}ms
                   </div>
-                  <div className="text-[11px] font-mono text-[#5A616D]">
+                  <div className="text-[11px] font-mono text-muted-foreground">
                     Engine: {result.engine}
                   </div>
                 </div>
@@ -343,59 +343,59 @@ export function XRayLabPanel({ onOpenCallTab }: XRayLabPanelProps) {
               <div
                 className={`rounded-2xl p-4 border space-y-2.5 ${
                   result.risk_score >= 75
-                    ? 'bg-red-50 border-red-200'
+                    ? 'bg-destructive/10 border-destructive/25'
                     : result.risk_score >= 50
-                      ? 'bg-[#FCF6E8] border-[#D49A3A]/40'
-                      : 'bg-[#EBF5F2] border-[#2E6F5E]/30'
+                      ? 'bg-warning border-warning-foreground/40'
+                      : 'bg-success border-success-foreground/30'
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider">
                     {result.risk_score >= 75 ? (
-                      <ShieldAlert className="w-4 h-4 text-[#B91C1C]" />
+                      <ShieldAlert className="w-4 h-4 text-destructive" />
                     ) : (
-                      <ShieldCheck className="w-4 h-4 text-[#2E6F5E]" />
+                      <ShieldCheck className="w-4 h-4 text-success-foreground" />
                     )}
                     {result.scam_category}
                   </span>
                   <button
                     onClick={() => void playVoiceWarning(result.elderly_voice_script)}
-                    className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-white border border-[#E5DDD0] hover:border-[#264673] text-xs font-bold text-[#264673] cursor-pointer"
+                    className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-card border border-border hover:border-primary text-xs font-bold text-primary cursor-pointer"
                   >
                     <Volume2 className="w-3.5 h-3.5" /> Nghe tiếng Việt
                   </button>
                 </div>
-                <p className="text-sm font-semibold text-[#1E2229] leading-relaxed">
+                <p className="text-sm font-semibold text-foreground leading-relaxed">
                   &ldquo;{result.elderly_voice_script}&rdquo;
                 </p>
               </div>
 
               {result.tier1.vietQr?.isVietQr && (
-                <div className="rounded-2xl border border-[#264673]/25 bg-[#EDF2F9]/60 p-4 space-y-2 text-xs">
-                  <div className="font-extrabold text-[#264673] inline-flex items-center gap-1.5">
+                <div className="rounded-2xl border border-primary/25 bg-secondary/60 p-4 space-y-2 text-xs">
+                  <div className="font-extrabold text-primary inline-flex items-center gap-1.5">
                     <QrCode className="w-4 h-4" /> Giải mã VietQR EMVCo
                   </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-white rounded-xl p-3 border border-[#E5DDD0]">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-card rounded-xl p-3 border border-border">
                     <div>
-                      <div className="text-[#5A616D]">Ngân hàng</div>
+                      <div className="text-muted-foreground">Ngân hàng</div>
                       <div className="font-bold">{result.tier1.vietQr.bankName ?? '—'}</div>
                     </div>
                     <div>
-                      <div className="text-[#5A616D]">Số tài khoản</div>
+                      <div className="text-muted-foreground">Số tài khoản</div>
                       <div className="font-mono font-bold">
                         {result.tier1.vietQr.accountNumber ?? '—'}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[#5A616D]">Số tiền</div>
-                      <div className="font-mono font-bold text-[#C85A32]">
+                      <div className="text-muted-foreground">Số tiền</div>
+                      <div className="font-mono font-bold text-primary">
                         {result.tier1.vietQr.amountVnd
                           ? `${result.tier1.vietQr.amountVnd.toLocaleString('vi-VN')}₫`
                           : 'Tự nhập'}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[#5A616D]">Nội dung</div>
+                      <div className="text-muted-foreground">Nội dung</div>
                       <div className="font-bold truncate">
                         {result.tier1.vietQr.description ?? '—'}
                       </div>
@@ -405,7 +405,7 @@ export function XRayLabPanel({ onOpenCallTab }: XRayLabPanelProps) {
               )}
 
               <div className="space-y-2">
-                <div className="text-xs font-extrabold uppercase tracking-wider text-[#5A616D]">
+                <div className="text-xs font-extrabold uppercase tracking-wider text-muted-foreground">
                   Phân tích minh bạch từng Agent
                 </div>
                 <div className="space-y-2">
@@ -415,23 +415,23 @@ export function XRayLabPanel({ onOpenCallTab }: XRayLabPanelProps) {
                     return (
                       <div
                         key={f.agent}
-                        className="rounded-2xl border border-[#E5DDD0] bg-[#F9F6F0] p-3.5 text-xs space-y-1.5"
+                        className="rounded-2xl border border-border bg-background p-3.5 text-xs space-y-1.5"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-extrabold text-[#1E2229]">{f.agent}</span>
+                          <span className="font-extrabold text-foreground">{f.agent}</span>
                           <span
                             className={`px-2 py-0.5 rounded font-mono font-bold ${
                               high
-                                ? 'bg-red-100 text-[#B91C1C]'
+                                ? 'bg-destructive/10 text-destructive'
                                 : med
-                                  ? 'bg-[#FCF6E8] text-[#8F6217]'
-                                  : 'bg-[#EBF5F2] text-[#2E6F5E]'
+                                  ? 'bg-warning text-warning-foreground'
+                                  : 'bg-success text-success-foreground'
                             }`}
                           >
                             {f.status} • {f.score}%
                           </span>
                         </div>
-                        <p className="text-[#4A505C] leading-relaxed">{f.detail}</p>
+                        <p className="text-foreground leading-relaxed">{f.detail}</p>
                       </div>
                     );
                   })}
@@ -439,10 +439,10 @@ export function XRayLabPanel({ onOpenCallTab }: XRayLabPanelProps) {
               </div>
 
               {result.risk_score >= 50 && (
-                <div className="pt-3 border-t border-[#EFE9DE] flex flex-wrap items-center justify-between gap-3">
+                <div className="pt-3 border-t border-border flex flex-wrap items-center justify-between gap-3">
                   <button
                     onClick={handleEscalate}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#C85A32] hover:bg-[#AD4824] text-white font-bold text-xs cursor-pointer transition"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs cursor-pointer transition"
                   >
                     <BellRing className="w-3.5 h-3.5" />
                     Đẩy báo động sang Máy Con (FAM-2026)
@@ -451,7 +451,7 @@ export function XRayLabPanel({ onOpenCallTab }: XRayLabPanelProps) {
                   {escalated && (
                     <button
                       onClick={onOpenCallTab}
-                      className="inline-flex items-center gap-1 text-xs font-extrabold text-[#2E6F5E] hover:underline cursor-pointer"
+                      className="inline-flex items-center gap-1 text-xs font-extrabold text-success-foreground hover:underline cursor-pointer"
                     >
                       <CheckCircle2 className="w-4 h-4" /> Đã đẩy báo động — Mở tab Mô phỏng
                       →
