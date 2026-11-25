@@ -18,8 +18,9 @@ import { RiskRadialGauge } from '@/components/RiskRadialGauge';
 import type { RiskLevel } from '@/lib/kinshield-types';
 import { playVoiceWarning } from '@/lib/tts-player';
 
-const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, '') ?? 'http://localhost:4000';
+const API_BASE = (process.env.NEXT_PUBLIC_API_URL ?? '')
+  .replace(/\/api\/?$/, '')
+  .replace(/\/$/, '');
 
 interface VietQrInfo {
   rawPayload: string;
