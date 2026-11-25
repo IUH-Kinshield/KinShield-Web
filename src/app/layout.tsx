@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { AppProviders } from '@/components/providers/AppProviders';
 import { Be_Vietnam_Pro, Lora } from 'next/font/google';
 import './globals.css';
 
@@ -33,7 +34,7 @@ export default function RootLayout({
       className={`${beVietnamPro.variable} ${loraDisplay.variable} h-full scroll-smooth antialiased`}
     >
       <body className="min-h-full bg-paper text-ink font-sans leading-relaxed selection:bg-leaf/15">
-        {children}
+        <AppProviders>{children}</AppProviders>
       </body>
     </html>
   );
