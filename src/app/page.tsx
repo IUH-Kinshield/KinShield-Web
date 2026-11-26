@@ -17,11 +17,6 @@ import {
   Volume2,
 } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
-import {
-  AudienceIllustration,
-  ClosingFamilyCtaIllustration,
-  ScamScenarioIllustration,
-} from '@/components/illustrations/KinShieldIllustrations';
 import { FamilyStorybook } from '@/components/story/FamilyStorybook';
 
 type AudienceTab = 'parents' | 'children' | 'momo';
@@ -67,6 +62,8 @@ const AUDIENCE_DATA: Record<
     desc: string;
     stat: string;
     statLabel: string;
+    image: string;
+    alt: string;
   }
 > = {
   parents: {
@@ -74,18 +71,24 @@ const AUDIENCE_DATA: Record<
     desc: 'Không thuật ngữ phức tạp — AI nói thẳng bằng tiếng Việt rõ ràng để cha mẹ dừng tay kịp lúc.',
     stat: '1 chạm',
     statLabel: 'Soi tin nhắn, QR hoặc bật nghe cùng',
+    image: '/illustrations/audience-parents.jpg',
+    alt: 'Đôi vợ chồng lớn tuổi Việt Nam mỉm cười xem điện thoại chữ lớn bên cửa sổ nắng ấm',
   },
   children: {
     title: 'An tâm đi xa. Trọn vẹn riêng tư.',
     desc: 'Không nghe lén hội thoại riêng tư — chỉ gửi thẻ đồng duyệt khi AI phát hiện nguy cơ mất tiền.',
     stat: '< 40ms',
     statLabel: 'Báo động tức thì tới máy con',
+    image: '/illustrations/audience-children.jpg',
+    alt: 'Người con đi làm xa an tâm nhìn điện thoại kết nối riêng tư tới ngôi nhà cha mẹ',
   },
   momo: {
     title: 'Từ ví thanh toán thành lá chắn gia đình.',
     desc: 'Lọc 85% giao dịch sạch ở Tầng 1 gần như 0₫, sẵn sàng mở rộng cho hàng chục triệu hộ gia đình.',
     stat: '3 lớp',
     statLabel: 'X-Ray • Voice • Family Co-Sign',
+    image: '/illustrations/audience-momo.jpg',
+    alt: 'Khu phố những ngôi nhà Việt Nam ấm áp kết nối quanh lá chắn trái tim hồng MoMo',
   },
 };
 
@@ -386,41 +389,57 @@ export default function FamilyLandingPage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {(
               [
                 {
-                  id: 'bill' as const,
+                  id: 'bill',
                   tag: 'S1 • LỚP 1',
                   title: 'Bill giả & Quishing QR',
                   desc: 'Soi vùng sửa số tiền ELA và bóc STK thật từ VietQR trong 1–2 giây.',
+                  image: '/illustrations/scenario-bill.jpg',
+                  alt: 'Cô bán hàng Việt Nam dùng lá chắn hồng soi bill chuyển khoản giả và mã QR',
                 },
                 {
-                  id: 'deepvoice' as const,
+                  id: 'deepvoice',
                   tag: 'S2 • LỚP 2 + 3',
                   title: 'DeepVoice giả tai nạn',
                   desc: 'Phát hiện hối chuyển gấp vào STK lạ và gọi thẳng máy thật của con.',
+                  image: '/illustrations/scenario-deepvoice.jpg',
+                  alt: 'Ông bố Việt Nam gọi video xác minh trực tiếp với con gái thật, đẩy lùi giọng robot giả',
                 },
                 {
-                  id: 'shipper' as const,
+                  id: 'shipper',
                   tag: 'S3 • LỚP 1 + 2',
                   title: 'Shipper hủy gói OTP',
                   desc: 'Chặn link giả đòi mật khẩu/OTP và nhắc cha mẹ tuyệt đối không đọc mã.',
+                  image: '/illustrations/scenario-shipper.jpg',
+                  alt: 'Mẹ Việt Nam bên kiện hàng bảo vệ 6 số OTP trong khóa khiên hồng',
                 },
                 {
-                  id: 'police' as const,
+                  id: 'police',
                   tag: 'S4 • CẢ 3 LỚP',
                   title: 'Giả Công an / VNeID .apk',
                   desc: 'Chặn tệp .apk, cắt cơn cô lập bằng giọng Việt và đóng băng 180 giây.',
+                  image: '/illustrations/scenario-police.jpg',
+                  alt: 'Ông bà Việt Nam bình tĩnh bên tách trà khi khiên hồng chặn cuộc gọi và ứng dụng giả',
                 },
               ] as const
             ).map((sc) => (
               <div
                 key={sc.id}
-                className="craft-card rounded-3xl p-5 flex flex-col justify-between gap-4 transition hover:-translate-y-1 hover:border-primary/40"
+                className="group craft-card rounded-3xl p-4 flex flex-col justify-between gap-4 transition hover:-translate-y-1 hover:border-primary/40"
               >
-                <ScamScenarioIllustration scenario={sc.id} />
-                <div className="space-y-1.5">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border bg-background">
+                  <Image
+                    src={sc.image}
+                    alt={sc.alt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 240px"
+                    className="object-cover transition duration-700 group-hover:scale-105"
+                  />
+                </div>
+                <div className="space-y-1.5 px-1 pb-1">
                   <div className="text-[11px] font-mono font-bold text-primary">{sc.tag}</div>
                   <h3 className="font-extrabold text-base text-foreground">{sc.title}</h3>
                   <p className="text-xs text-muted-foreground leading-relaxed">{sc.desc}</p>
@@ -476,24 +495,51 @@ export default function FamilyLandingPage() {
               </div>
             </div>
             <div className="md:col-span-6">
-              <AudienceIllustration tab={audience} className="w-full max-w-sm ml-auto h-auto" />
+              <div className="relative aspect-[4/3] w-full max-w-md ml-auto overflow-hidden rounded-[1.5rem] border border-border bg-background shadow-sm">
+                <Image
+                  src={currentTab.image}
+                  alt={currentTab.alt}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 448px"
+                  className="object-cover anim-ken-burns"
+                />
+              </div>
             </div>
           </div>
         </section>
 
-        {/* ==================== MINIMAL CLOSING CTA ==================== */}
-        <section className="text-center space-y-6 py-4">
-          <ClosingFamilyCtaIllustration />
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
-            Trải nghiệm trực tiếp giữa Máy Mẹ &amp; Máy Con.
-          </h2>
-          <Link
-            href="/lab"
-            className="btn-shimmer inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold text-sm shadow-lg shadow-primary/20 transition hover:-translate-y-0.5"
-          >
-            Mở Phòng Lab KinShield
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+        {/* ==================== FAMILY REUNION CLOSING CTA ==================== */}
+        <section className="craft-card rounded-[2rem] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-6 relative aspect-[16/9] w-full overflow-hidden rounded-[1.5rem] border border-border bg-background">
+            <Image
+              src="/illustrations/closing-reunion.jpg"
+              alt="Gia đình Việt Nam nhiều thế hệ quây quần ấm áp bên mâm trà và hoa quả dưới lá chắn trái tim hồng"
+              fill
+              sizes="(max-width: 1024px) 100vw, 480px"
+              className="object-cover anim-ken-burns"
+            />
+          </div>
+          <div className="lg:col-span-6 space-y-5 text-center lg:text-left">
+            <div className="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-primary">
+              Bình yên cho mọi mái ấm Việt
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-bold text-foreground leading-tight">
+              Trải nghiệm trực tiếp giữa Máy Mẹ &amp; Máy Con.
+            </h2>
+            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+              Thử chạy cả 4 kịch bản lừa đảo thật trong Phòng Lab để nghe giọng cảnh báo tiếng Việt
+              và xem thẻ đồng duyệt 180 giây hoạt động ngay tức thì.
+            </p>
+            <div className="pt-1">
+              <Link
+                href="/lab"
+                className="btn-shimmer inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold text-sm shadow-lg shadow-primary/20 transition hover:-translate-y-0.5"
+              >
+                Mở Phòng Lab KinShield
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
         </section>
       </main>
 
