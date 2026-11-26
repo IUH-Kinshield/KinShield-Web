@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { AppProviders } from '@/components/providers/AppProviders';
-import { Be_Vietnam_Pro, Lora } from 'next/font/google';
+import { Be_Vietnam_Pro, Nunito } from 'next/font/google';
 import './globals.css';
 
 const beVietnamPro = Be_Vietnam_Pro({
@@ -10,9 +10,9 @@ const beVietnamPro = Be_Vietnam_Pro({
   display: 'swap',
 });
 
-const loraDisplay = Lora({
+const nunitoDisplay = Nunito({
   subsets: ['vietnamese', 'latin'],
-  weight: ['600', '700'],
+  weight: ['600', '700', '800'],
   variable: '--font-display',
   display: 'swap',
 });
@@ -32,7 +32,7 @@ export default function RootLayout({
     <html
       lang="vi"
       suppressHydrationWarning
-      className={`${beVietnamPro.variable} ${loraDisplay.variable} h-full scroll-smooth antialiased`}
+      className={`${beVietnamPro.variable} ${nunitoDisplay.variable} h-full scroll-smooth antialiased`}
     >
       <body className="min-h-full bg-background text-foreground font-sans leading-relaxed selection:bg-primary/15">
         <AppProviders>{children}</AppProviders>
