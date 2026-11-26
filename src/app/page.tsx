@@ -16,6 +16,15 @@ import {
   Volume2,
 } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
+import {
+  AudienceIllustration,
+  ClosingFamilyCtaIllustration,
+  HeroFamilyShieldIllustration,
+  LayerCoSignIllustration,
+  LayerVoiceIllustration,
+  LayerXRayIllustration,
+  ScamScenarioIllustration,
+} from '@/components/illustrations/KinShieldIllustrations';
 
 type AudienceTab = 'parents' | 'children' | 'momo';
 type PreviewStep = 0 | 1 | 2;
@@ -134,6 +143,10 @@ export default function FamilyLandingPage() {
               >
                 Xem 3 lớp bảo vệ
               </a>
+            </div>
+
+            <div className="pt-2 max-w-md">
+              <HeroFamilyShieldIllustration />
             </div>
           </div>
 
@@ -256,37 +269,40 @@ export default function FamilyLandingPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div className="lg:col-span-6 rounded-3xl bg-primary text-primary-foreground p-8 flex flex-col justify-between gap-10 shadow-xl shadow-primary/15">
+            <div className="lg:col-span-6 rounded-3xl bg-zinc-900 dark:bg-card text-zinc-50 border border-zinc-800 dark:border-border p-7 sm:p-8 flex flex-col justify-between gap-6 shadow-xl shadow-black/10">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold tracking-widest uppercase text-primary-foreground">
+                <span className="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-primary">
+                  <span className="w-2 h-2 rounded-full bg-primary" />
                   Lớp 03 • Đột phá
                 </span>
-                <HeartHandshake className="w-5 h-5 text-primary-foreground" />
+                <HeartHandshake className="w-5 h-5 text-primary" />
               </div>
-              <div className="space-y-3">
-                <h3 className="text-2xl sm:text-3xl font-bold font-serif">
+              <LayerCoSignIllustration className="w-full h-auto" />
+              <div className="space-y-2.5">
+                <h3 className="text-2xl sm:text-3xl font-bold font-serif text-white">
                   Hạ nhiệt 3 phút &amp; Con đồng duyệt
                 </h3>
-                <p className="text-sm text-primary-foreground/90 leading-relaxed max-w-md">
+                <p className="text-sm text-zinc-300 leading-relaxed max-w-md">
                   Tạm đóng băng giao dịch lớn tới STK lạ và báo ngay sang điện thoại con để bấm chặn
                   từ xa.
                 </p>
               </div>
               <Link
                 href="/lab"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-primary-foreground hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline"
               >
                 Thử trong Phòng Lab <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div className="craft-card rounded-3xl p-7 flex flex-col justify-between gap-8">
-                <div className="w-10 h-10 rounded-xl bg-accent text-primary flex items-center justify-center">
-                  <Volume2 className="w-5 h-5" />
-                </div>
+              <div className="craft-card rounded-3xl p-6 flex flex-col justify-between gap-5">
+                <LayerVoiceIllustration className="w-full h-auto" />
                 <div className="space-y-2">
-                  <div className="text-xs font-mono font-bold text-primary">LỚP 02 • LIVE</div>
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold text-primary">
+                    <Volume2 className="w-3.5 h-3.5" />
+                    LỚP 02 • LIVE
+                  </div>
                   <h3 className="font-extrabold text-lg">Giọng nói can thiệp</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
                     Bắt bài thao túng tâm lý ngay trong cuộc gọi và cất tiếng Việt ngăn đọc OTP.
@@ -296,13 +312,14 @@ export default function FamilyLandingPage() {
 
               <Link
                 href="/lab?mode=xray"
-                className="craft-card rounded-3xl p-7 flex flex-col justify-between gap-8 hover:border-primary transition"
+                className="craft-card rounded-3xl p-6 flex flex-col justify-between gap-5 hover:border-primary transition"
               >
-                <div className="w-10 h-10 rounded-xl bg-warning text-warning-foreground flex items-center justify-center">
-                  <ScanSearch className="w-5 h-5" />
-                </div>
+                <LayerXRayIllustration className="w-full h-auto" />
                 <div className="space-y-2">
-                  <div className="text-xs font-mono font-bold text-warning-foreground">LỚP 01 • LIVE</div>
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold text-warning-foreground">
+                    <ScanSearch className="w-3.5 h-3.5" />
+                    LỚP 01 • LIVE
+                  </div>
                   <h3 className="font-extrabold text-lg">Soi 1 chạm X-Ray →</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
                     Quét ảnh chat Zalo, bill giả, VietQR và link mới tạo chưa có trong blacklist.
@@ -310,6 +327,66 @@ export default function FamilyLandingPage() {
                 </div>
               </Link>
             </div>
+          </div>
+        </section>
+
+        {/* ==================== 4 REAL SCENARIOS ILLUSTRATED STRIP ==================== */}
+        <section id="scenarios" className="space-y-7">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="space-y-1.5">
+              <div className="text-xs font-bold tracking-widest uppercase text-primary">
+                4 kịch bản phổ biến tại Việt Nam
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
+                Mỗi chiêu lừa có đúng một lá chắn đón sẵn.
+              </h2>
+            </div>
+            <Link href="/lab" className="text-xs font-bold text-primary hover:underline">
+              Thử cả 4 kịch bản trong Lab →
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {(
+              [
+                {
+                  id: 'bill' as const,
+                  tag: 'S1 • LỚP 1',
+                  title: 'Bill giả & Quishing QR',
+                  desc: 'Soi vùng sửa số tiền ELA và bóc STK thật từ VietQR trong 1–2 giây.',
+                },
+                {
+                  id: 'deepvoice' as const,
+                  tag: 'S2 • LỚP 2 + 3',
+                  title: 'DeepVoice giả tai nạn',
+                  desc: 'Phát hiện hối chuyển gấp vào STK lạ và gọi thẳng máy thật của con.',
+                },
+                {
+                  id: 'shipper' as const,
+                  tag: 'S3 • LỚP 1 + 2',
+                  title: 'Shipper hủy gói OTP',
+                  desc: 'Chặn link giả đòi mật khẩu/OTP và nhắc cha mẹ tuyệt đối không đọc mã.',
+                },
+                {
+                  id: 'police' as const,
+                  tag: 'S4 • CẢ 3 LỚP',
+                  title: 'Giả Công an / VNeID .apk',
+                  desc: 'Chặn tệp .apk, cắt cơn cô lập bằng giọng Việt và đóng băng 180 giây.',
+                },
+              ] as const
+            ).map((sc) => (
+              <div
+                key={sc.id}
+                className="craft-card rounded-3xl p-5 flex flex-col justify-between gap-4 transition hover:-translate-y-1 hover:border-primary/40"
+              >
+                <ScamScenarioIllustration scenario={sc.id} />
+                <div className="space-y-1.5">
+                  <div className="text-[11px] font-mono font-bold text-primary">{sc.tag}</div>
+                  <h3 className="font-extrabold text-base text-foreground">{sc.title}</h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed">{sc.desc}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -344,25 +421,29 @@ export default function FamilyLandingPage() {
 
           <div
             key={audience}
-            className="grid grid-cols-1 md:grid-cols-12 gap-8 items-end anim-fade-up"
+            className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center anim-fade-up"
           >
-            <div className="md:col-span-8 space-y-3">
+            <div className="md:col-span-6 space-y-3">
               <h2 className="text-2xl sm:text-4xl font-bold text-foreground leading-tight">
                 {currentTab.title}
               </h2>
               <p className="text-base text-muted-foreground leading-relaxed max-w-xl">{currentTab.desc}</p>
-            </div>
-            <div className="md:col-span-4 md:text-right border-t md:border-t-0 md:border-l border-border pt-4 md:pt-0 md:pl-8">
-              <div className="text-4xl font-extrabold font-mono text-primary">
-                {currentTab.stat}
+              <div className="flex items-baseline gap-3 pt-2">
+                <span className="text-3xl font-extrabold font-mono text-primary">
+                  {currentTab.stat}
+                </span>
+                <span className="text-xs text-muted-foreground">{currentTab.statLabel}</span>
               </div>
-              <div className="text-xs text-muted-foreground mt-1">{currentTab.statLabel}</div>
+            </div>
+            <div className="md:col-span-6">
+              <AudienceIllustration tab={audience} className="w-full max-w-sm ml-auto h-auto" />
             </div>
           </div>
         </section>
 
         {/* ==================== MINIMAL CLOSING CTA ==================== */}
         <section className="text-center space-y-6 py-4">
+          <ClosingFamilyCtaIllustration />
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
             Trải nghiệm trực tiếp giữa Máy Mẹ &amp; Máy Con.
           </h2>

@@ -12,6 +12,7 @@ import {
   WifiOff,
 } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
+import { LabModeBannerIllustration } from '@/components/illustrations/KinShieldIllustrations';
 import { CallLabPanel } from '@/components/lab/CallLabPanel';
 import { XRayLabPanel } from '@/components/lab/XRayLabPanel';
 
@@ -63,41 +64,47 @@ function LabContent() {
       />
 
       <main className="max-w-6xl mx-auto px-5 pt-8 space-y-6">
-        {/* Lab Hero + Mode Switcher */}
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-primary">
-              <FlaskConical className="w-3.5 h-3.5" />
-              KinShield Lab • Kiểm Thử 3 Lớp Bảo Vệ
+        {/* Lab Hero + Mode Switcher + Animated Mode Illustration */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div className="lg:col-span-8 space-y-4">
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-primary">
+                <FlaskConical className="w-3.5 h-3.5" />
+                KinShield Lab • Kiểm Thử 3 Lớp Bảo Vệ
+              </div>
+              <h1 className="text-3xl sm:text-4xl font-bold text-foreground">
+                Phòng Lab Thử Nghiệm Trực Tiếp
+              </h1>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-bold text-foreground">
-              Phòng Lab Thử Nghiệm Trực Tiếp
-            </h1>
+
+            <div className="inline-flex rounded-2xl border border-border bg-card/90 p-1 gap-1 text-xs font-bold shadow-2xs">
+              <button
+                onClick={() => setMode('call')}
+                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl transition cursor-pointer ${
+                  mode === 'call'
+                    ? 'bg-primary text-primary-foreground shadow-xs'
+                    : 'text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                <PhoneCall className="w-3.5 h-3.5" />
+                Cuộc gọi &amp; Đồng duyệt
+              </button>
+              <button
+                onClick={() => setMode('xray')}
+                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl transition cursor-pointer ${
+                  mode === 'xray'
+                    ? 'bg-primary text-primary-foreground shadow-xs'
+                    : 'text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                <ScanSearch className="w-3.5 h-3.5" />
+                Soi Tin nhắn / QR / Link
+              </button>
+            </div>
           </div>
 
-          <div className="inline-flex rounded-2xl border border-border bg-card/90 p-1 gap-1 text-xs font-bold shadow-2xs">
-            <button
-              onClick={() => setMode('call')}
-              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl transition cursor-pointer ${
-                mode === 'call'
-                  ? 'bg-primary text-primary-foreground shadow-xs'
-                  : 'text-muted-foreground hover:text-foreground'
-              }`}
-            >
-              <PhoneCall className="w-3.5 h-3.5" />
-              Cuộc gọi &amp; Đồng duyệt
-            </button>
-            <button
-              onClick={() => setMode('xray')}
-              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl transition cursor-pointer ${
-                mode === 'xray'
-                  ? 'bg-primary text-primary-foreground shadow-xs'
-                  : 'text-muted-foreground hover:text-foreground'
-              }`}
-            >
-              <ScanSearch className="w-3.5 h-3.5" />
-              Soi Tin nhắn / QR / Link
-            </button>
+          <div className="lg:col-span-4">
+            <LabModeBannerIllustration mode={mode} />
           </div>
         </div>
 

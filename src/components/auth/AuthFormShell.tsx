@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
+import { AuthFamilyIllustration } from "@/components/illustrations/KinShieldIllustrations";
 import {
   Card,
   CardContent,
@@ -39,6 +40,7 @@ export function AuthFormShell({ title, description, children }: AuthFormShellPro
               trọng.
             </p>
           </div>
+          <AuthFamilyIllustration className="w-full max-w-md h-auto" />
         </aside>
 
         <section className="mx-auto w-full max-w-[460px]">
