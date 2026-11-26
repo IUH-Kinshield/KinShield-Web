@@ -29,9 +29,9 @@ export function AuthFormShell({ title, description, children }: AuthFormShellPro
             </span>
           </Link>
           <div className="space-y-4">
-            <span className="inline-flex items-center gap-2 rounded-full bg-story-blush px-3.5 py-1 text-xs font-extrabold text-primary">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-primary">
               An tâm cho cả nhà
-            </span>
+            </p>
             <h1 className="max-w-lg font-serif text-5xl font-extrabold leading-tight tracking-tight text-foreground">
               Một lớp bảo vệ dịu dàng cho gia đình.
             </h1>
@@ -51,14 +51,12 @@ export function AuthFormShell({ title, description, children }: AuthFormShellPro
                 priority
               />
             </div>
-            <div className="grid grid-cols-3 gap-2 px-2 pt-3 pb-1 text-center text-[11px] font-bold">
-              <span className="rounded-full bg-story-blush py-1 text-primary">Soi X-Ray</span>
-              <span className="rounded-full bg-story-butter py-1 text-warning-foreground">
-                Giọng Việt
-              </span>
-              <span className="rounded-full bg-story-sage py-1 text-success-foreground">
-                Giữ tiền 180s
-              </span>
+            <div className="flex items-center justify-center gap-3 px-2 pt-3 pb-1 text-xs font-bold text-muted-foreground">
+              <span className="text-primary">Soi X-Ray</span>
+              <span aria-hidden="true">•</span>
+              <span>Giọng Việt ấm áp</span>
+              <span aria-hidden="true">•</span>
+              <span className="text-success-foreground">Giữ tiền 180s</span>
             </div>
           </div>
         </aside>

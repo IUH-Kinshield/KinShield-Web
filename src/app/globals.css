@@ -202,6 +202,116 @@ h1, h2, h3 {
   65% { transform: scale(0.98); }
 }
 
+@keyframes blobDrift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(18px, -14px, 0) scale(1.06); }
+  66% { transform: translate3d(-12px, 10px, 0) scale(0.96); }
+}
+
+@keyframes blobDriftAlt {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  40% { transform: translate3d(-16px, 12px, 0) scale(1.05); }
+  75% { transform: translate3d(14px, -10px, 0) scale(0.97); }
+}
+
+@keyframes waveFlow {
+  to { stroke-dashoffset: -64; }
+}
+
+@keyframes pageTurn {
+  from { opacity: 0; transform: translateX(14px) scale(0.99); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes xraySweep {
+  0% { transform: translateY(-100%); opacity: 0; }
+  15% { opacity: 0.75; }
+  85% { opacity: 0.75; }
+  100% { transform: translateY(420%); opacity: 0; }
+}
+
+@keyframes cooldownBar {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0.18); }
+}
+
+@keyframes twinkleSoft {
+  0%, 100% { opacity: 0.35; transform: scale(0.85) rotate(0deg); }
+  50% { opacity: 0.95; transform: scale(1.15) rotate(12deg); }
+}
+
+@keyframes floatSlowAlt {
+  0%, 100% { transform: translateY(0px) rotate(3deg); }
+  50% { transform: translateY(-9px) rotate(1.5deg); }
+}
+
+@keyframes floatSlowLeft {
+  0%, 100% { transform: translateY(0px) rotate(-3.5deg); }
+  50% { transform: translateY(-8px) rotate(-2deg); }
+}
+
+@keyframes bubbleRise {
+  0% {
+    transform: translate3d(0, 12%, 0) scale(0.88);
+    opacity: 0;
+  }
+  14% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(22px, -55%, 0) scale(1.04);
+    opacity: 0.72;
+  }
+  86% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(-16px, -125%, 0) scale(0.96);
+    opacity: 0;
+  }
+}
+
+@keyframes bubbleRiseReverse {
+  0% {
+    transform: translate3d(0, 10%, 0) scale(0.9);
+    opacity: 0;
+  }
+  16% {
+    opacity: 0.8;
+  }
+  52% {
+    transform: translate3d(-24px, -58%, 0) scale(1.05);
+    opacity: 0.68;
+  }
+  88% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(18px, -128%, 0) scale(0.94);
+    opacity: 0;
+  }
+}
+
+@keyframes miniScan {
+  0%, 100% { transform: translateY(0px); opacity: 0.6; }
+  50% { transform: translateY(38px); opacity: 1; }
+}
+
+@keyframes miniLoupe {
+  0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+  50% { transform: translate(-10px, -6px) rotate(-6deg); }
+}
+
+@keyframes miniPop {
+  0%, 100% { transform: scale(0.92); }
+  50% { transform: scale(1.08); }
+}
+
+@keyframes miniHeartRise {
+  0%, 100% { transform: translateY(0px) scale(0.92); opacity: 0.75; }
+  50% { transform: translateY(-6px) scale(1.12); opacity: 1; }
+}
+
 .anim-pulse-ring {
   animation: pulseRing 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
@@ -256,6 +366,89 @@ h1, h2, h3 {
 }
 .anim-heartbeat {
   animation: heartbeatSoft 2.8s ease-in-out infinite;
+}
+.anim-blob {
+  animation: blobDrift 14s ease-in-out infinite;
+}
+.anim-blob-alt {
+  animation: blobDriftAlt 17s ease-in-out infinite;
+}
+.anim-wave-flow {
+  animation: waveFlow 7s linear infinite;
+}
+.anim-page-turn {
+  animation: pageTurn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.anim-xray-sweep {
+  animation: xraySweep 3.4s ease-in-out infinite;
+}
+.anim-cooldown-bar {
+  transform-origin: left center;
+  animation: cooldownBar 6.2s linear infinite;
+}
+.anim-twinkle {
+  animation: twinkleSoft 3.8s ease-in-out infinite;
+}
+.anim-float-right {
+  animation: floatSlowAlt 5.6s ease-in-out infinite;
+}
+.anim-float-left {
+  animation: floatSlowLeft 6.4s ease-in-out infinite;
+}
+.anim-bubble {
+  animation: bubbleRise var(--bubble-dur, 16s) ease-in-out infinite;
+  animation-delay: var(--bubble-delay, 0s);
+}
+.anim-bubble-alt {
+  animation: bubbleRiseReverse var(--bubble-dur, 19s) ease-in-out infinite;
+  animation-delay: var(--bubble-delay, 0s);
+}
+.anim-mini-scan {
+  animation: miniScan 2.6s ease-in-out infinite;
+}
+.anim-mini-loupe {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: miniLoupe 3.2s ease-in-out infinite;
+}
+.anim-mini-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: miniPop 2.4s ease-in-out infinite;
+}
+.anim-mini-heart {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: miniHeartRise 2.8s ease-in-out infinite;
+}
+
+.story-bubble {
+  border-radius: 9999px;
+  backdrop-filter: blur(2px);
+  box-shadow:
+    inset 0 0 18px color-mix(in srgb, #ffffff 78%, transparent),
+    inset 6px 8px 14px color-mix(in srgb, #ffffff 62%, transparent),
+    0 10px 28px -12px color-mix(in srgb, var(--primary) 24%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-ken-burns,
+  .anim-float,
+  .anim-float-right,
+  .anim-float-left,
+  .anim-bubble,
+  .anim-bubble-alt,
+  .anim-twinkle,
+  .anim-sway,
+  .anim-blob,
+  .anim-blob-alt,
+  .anim-wave-flow,
+  .anim-xray-sweep,
+  .anim-heartbeat,
+  .anim-soft-pulse,
+  .btn-shimmer::after {
+    animation: none !important;
+  }
 }
 
 .btn-shimmer {

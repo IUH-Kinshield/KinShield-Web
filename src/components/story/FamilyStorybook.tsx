@@ -5,85 +5,82 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import {
   ArrowRight,
-  BookOpen,
   ChevronLeft,
   ChevronRight,
-  HeartHandshake,
   Pause,
   Play,
-  ScanSearch,
   ShieldCheck,
-  Volume2,
 } from 'lucide-react';
+import { ChapterMiniAnimation } from '@/components/story/AnimatedMiniScenes';
 
 const STORY_CHAPTERS = [
   {
     id: 0,
     chapter: 'Chương 1',
-    time: '19:45 • Bên ấm trà tối',
-    layer: 'Lớp 1 • Soi 1 chạm X-Ray',
-    title: 'Mẹ nhận được ảnh biên lai và mã QR lạ trên Zalo.',
+    time: '19:45 • Trên máy Mẹ',
+    layer: 'Lớp 1 • Soi ảnh trên App',
+    title: 'Mẹ nhận ảnh biên lai và mã QR lạ trên Zalo, bấm Chia sẻ sang app KinShield.',
     story:
-      'Người bán thúc giục mẹ chuyển cọc gấp. Chỉ một chạm chia sẻ sang KinShield, kính lúp dịu dàng lập tức phát hiện số tiền bị sửa Photoshop và chặn đường dẫn độc hại trước khi mẹ kịp bấm.',
-    emotion: 'Bình tĩnh kiểm chứng chỉ trong 1–2 giây',
+      'Người bán thúc giục mẹ chuyển cọc gấp. Chỉ một chạm chia sẻ từ Zalo sang ứng dụng KinShield trên điện thoại, app lập tức phát hiện số tiền bị chỉnh sửa Photoshop và chặn đường dẫn độc hại trước khi mẹ kịp bấm.',
+    emotion: 'Chạy ngay trên điện thoại trong 1–2 giây',
     badge: 'Chặn Bill giả & .APK',
     surface: 'bg-story-blush',
     pillTone: 'bg-card text-primary border-primary/20',
     image: '/illustrations/layer-xray.jpg',
     alt: 'Mẹ Việt Nam mỉm cười bên tách trà khi kính lúp hồng KinShield soi bill giả và mã QR trên điện thoại',
-    ctaHref: '/lab?mode=xray',
-    ctaLabel: 'Thử soi ảnh Bill & QR',
+    ctaHref: '/auth/register',
+    ctaLabel: 'Đăng ký bảo vệ gia đình',
   },
   {
     id: 1,
     chapter: 'Chương 2',
-    time: '20:15 • Số lạ gọi đến',
-    layer: 'Lớp 2 • Giọng Việt ấm áp',
-    title: 'Kẻ gian giả công an hù dọa, dặn ba “tuyệt đối không kể cho con”.',
+    time: '20:15 • Loa ngoài máy Ba',
+    layer: 'Lớp 2 • Giọng Việt trên App',
+    title: 'Số lạ giả công an hù dọa, ba chạm 1 nút trên app để KinShield nghe cùng.',
     story:
-      'Ba chạm một nút mở loa ngoài để KinShield nghe cùng. Ngay khi kẻ xấu tìm cách cô lập, một giọng nữ tiếng Việt ấm áp vang lên như người thân bên cạnh giúp ba bừng tỉnh và cúp máy.',
-    emotion: 'Giọng nói gần gũi, dễ nghe với người lớn tuổi',
+      'Trên giao diện chữ lớn của ứng dụng điện thoại, ba mở loa ngoài để KinShield đồng hành. Ngay khi kẻ xấu tìm cách cô lập, giọng nữ tiếng Việt ấm áp phát thẳng ra loa điện thoại giúp ba bừng tỉnh và cúp máy.',
+    emotion: 'Giao diện 1 nút to, giọng nói dễ nghe cho người lớn tuổi',
     badge: 'Cắt cơn hoảng loạn',
     surface: 'bg-story-butter',
     pillTone: 'bg-card text-warning-foreground border-warning-foreground/20',
     image: '/illustrations/layer-voice.jpg',
     alt: 'Ông bố Việt Nam đeo kính mở loa ngoài mỉm cười yên tâm khi sóng giọng hồng đẩy lùi cuộc gọi lừa đảo',
-    ctaHref: '/lab',
-    ctaLabel: 'Nghe thử giọng cảnh báo',
+    ctaHref: '/auth/register',
+    ctaLabel: 'Cài cho máy ba mẹ',
   },
   {
     id: 2,
     chapter: 'Chương 3',
-    time: '20:17 • 30 giây chí mạng',
-    layer: 'Lớp 3 • Con đồng duyệt 180s',
-    title: 'Nếu cha mẹ vẫn lỡ bấm chuyển 50 triệu, cầu nối gia đình lập tức giữ lại.',
+    time: '20:17 • Đồng bộ Máy Ba ↔ Máy Con',
+    layer: 'Lớp 3 • Đồng duyệt 180s',
+    title: 'App trên máy con rung chuông giữ lại khoản chuyển 50 triệu trong 3 phút.',
     story:
-      'Khoản chuyển lớn tới số tài khoản lạ được tạm đóng băng 3 phút. Điện thoại của con ở xa sáng lên thẻ báo động (ẩn hoàn toàn nội dung trò chuyện riêng) để con gọi hỏi thăm và bấm Chặn từ xa.',
-    emotion: 'Hết 180 giây con bận không nghe → tự hủy an toàn',
+      'Khoản chuyển lớn tới số tài khoản lạ được ứng dụng tạm đóng băng 180 giây. Điện thoại của con ở xa bật sáng thẻ đồng duyệt (ẩn hoàn toàn nội dung trò chuyện riêng) để con gọi thăm và bấm Chặn từ xa.',
+    emotion: 'Hết 180 giây con bận không mở app → tự hủy an toàn',
     badge: 'Đóng băng 180s • Báo Máy Con',
     surface: 'bg-story-sage',
     pillTone: 'bg-card text-success-foreground border-success-foreground/20',
     image: '/illustrations/layer-cosign.jpg',
     alt: 'Hai bàn tay cha mẹ và con cái nắm điện thoại nối qua cầu ánh sáng hồng với lá chắn và đồng hồ cát 180 giây',
-    ctaHref: '/lab',
-    ctaLabel: 'Trải nghiệm Máy Mẹ ↔ Máy Con',
+    ctaHref: '/auth/register',
+    ctaLabel: 'Ghép đôi Máy Mẹ ↔ Máy Con',
   },
   {
     id: 3,
     chapter: 'Chương 4',
-    time: '20:20 • Bình yên trở lại',
-    layer: 'Trọn vẹn mái ấm',
-    title: 'Tiền vẫn nguyên trong ví. Niềm tin và sự riêng tư của cả nhà còn vẹn nguyên.',
+    time: '20:20 • Ghép đôi cả gia đình',
+    layer: 'Ứng dụng Android & iOS',
+    title: 'Một ứng dụng nhẹ trên 2 chiếc điện thoại, giữ trọn bình yên và sự riêng tư.',
     story:
-      'Không nghe lén, không đọc trộm tin nhắn — KinShield chỉ xuất hiện đúng khoảnh khắc nguy hiểm nhất, để cha mẹ tự tin dùng điện thoại mỗi ngày và con cái đi xa luôn an lòng.',
-    emotion: 'Tôn trọng sự độc lập của cha mẹ mỗi ngày',
+      'Chỉ cần ghép đôi máy ba mẹ và máy con bằng mã gia đình 6 số. Không nghe lén, không đọc trộm tin nhắn — ứng dụng chỉ lên tiếng đúng khoảnh khắc có nguy cơ mất tiền.',
+    emotion: 'Nhẹ máy, tôn trọng sự độc lập của cha mẹ mỗi ngày',
     badge: 'Bảo vệ 100% gia đình',
     surface: 'bg-story-sky',
     pillTone: 'bg-card text-info-foreground border-info-foreground/20',
     image: '/illustrations/auth-family.jpg',
     alt: 'Gia đình Việt Nam mỉm cười hạnh phúc trước ngôi nhà mái ngói đỏ trong vòng lá chắn hồng bình yên',
     ctaHref: '/auth/register',
-    ctaLabel: 'Tạo tài khoản gia đình',
+    ctaLabel: 'Tạo tài khoản ghép đôi app',
   },
 ] as const;
 
@@ -110,12 +107,11 @@ export function FamilyStorybook() {
       {/* Storybook Header */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-2 max-w-2xl">
-          <div className="inline-flex items-center gap-2 rounded-full bg-story-blush border border-primary/15 px-3.5 py-1 text-xs font-extrabold text-primary">
-            <BookOpen className="w-3.5 h-3.5" />
-            Cuốn truyện 4 chương • Một buổi tối bình yên
-          </div>
+          <p className="text-xs font-extrabold tracking-widest uppercase text-primary">
+            Cách ứng dụng điện thoại KinShield bảo vệ cả nhà
+          </p>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-foreground leading-tight">
-            Khi KinShield lặng lẽ đồng hành cùng ba mẹ.
+            Từ lúc nhận tin nhắn lạ đến khi Máy Con bấm giữ tiền.
           </h2>
         </div>
 
@@ -187,11 +183,16 @@ export function FamilyStorybook() {
       {/* Main Open Storybook Spread */}
       <div
         key={current.id}
-        className={`${current.surface} rounded-[2.5rem] border border-border/90 p-5 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-lg shadow-primary/[0.06] anim-story-reveal`}
+        className={`${current.surface} relative overflow-hidden rounded-[2.5rem] border border-border/90 p-5 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-lg shadow-primary/[0.06] anim-page-turn`}
       >
-        {/* Left: Framed Storybook Artwork */}
-        <div className="lg:col-span-7">
-          <div className="relative rounded-[2rem] bg-card p-2.5 sm:p-3 border border-border shadow-md">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full bg-primary/10 blur-3xl anim-blob"
+        />
+
+        {/* Left: Clean Unobstructed Storybook Artwork */}
+        <div className="lg:col-span-7 relative">
+          <div className="relative rounded-[2rem] bg-card p-2.5 sm:p-3 border border-border shadow-md transition-transform duration-500 hover:-translate-y-1">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[1.5rem] bg-background">
               <Image
                 src={current.image}
@@ -201,38 +202,22 @@ export function FamilyStorybook() {
                 className="object-cover anim-ken-burns"
                 priority={active === 0}
               />
-
-              {/* Top floating time pill */}
-              <div className="absolute top-3.5 left-3.5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-card/95 backdrop-blur-md border border-border text-xs font-bold text-foreground shadow-sm">
-                <span className="w-2 h-2 rounded-full bg-primary anim-soft-pulse" />
-                {current.time}
-              </div>
-
-              {/* Bottom floating animated badge */}
-              <div className="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary text-primary-foreground text-xs font-extrabold shadow-lg anim-float">
-                {active === 0 ? (
-                  <ScanSearch className="w-3.5 h-3.5" />
-                ) : active === 1 ? (
-                  <Volume2 className="w-3.5 h-3.5" />
-                ) : active === 2 ? (
-                  <HeartHandshake className="w-3.5 h-3.5" />
-                ) : (
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                )}
-                {current.badge}
-              </div>
+              {active === 0 && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-transparent via-primary/20 to-transparent anim-xray-sweep"
+                />
+              )}
             </div>
           </div>
         </div>
 
         {/* Right: Warm Picture-Book Text Column (Large, Easy to Read) */}
-        <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
+        <div className="lg:col-span-5 relative flex flex-col justify-between space-y-6">
           <div className="space-y-4">
-            <span
-              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-extrabold ${current.pillTone}`}
-            >
-              {current.chapter} • {current.layer}
-            </span>
+            <p className="text-xs font-extrabold tracking-wide uppercase text-primary">
+              {current.chapter} • {current.time}
+            </p>
 
             <h3 className="text-2xl sm:text-[1.85rem] font-extrabold font-serif text-foreground leading-snug">
               {current.title}
@@ -240,20 +225,8 @@ export function FamilyStorybook() {
 
             <p className="text-base text-muted-foreground leading-relaxed">{current.story}</p>
 
-            {/* Playful micro-animation accent for Voice Chapter */}
-            {active === 1 && (
-              <div className="inline-flex items-center gap-3 rounded-2xl bg-card/90 border border-border px-4 py-2.5">
-                <div className="flex items-end gap-1 h-5" aria-hidden="true">
-                  <span className="w-1 rounded-full bg-primary anim-voice-bar" style={{ animationDelay: '0ms' }} />
-                  <span className="w-1 rounded-full bg-primary anim-voice-bar" style={{ animationDelay: '140ms' }} />
-                  <span className="w-1 rounded-full bg-primary anim-voice-bar" style={{ animationDelay: '280ms' }} />
-                  <span className="w-1 rounded-full bg-primary anim-voice-bar" style={{ animationDelay: '90ms' }} />
-                </div>
-                <span className="text-xs font-bold text-foreground">
-                  “Bác bình tĩnh nhé, tuyệt đối không đọc mã OTP!”
-                </span>
-              </div>
-            )}
+            {/* Looping short animated illustration vignette for each chapter */}
+            <ChapterMiniAnimation chapter={active} />
           </div>
 
           <div className="space-y-4 pt-4 border-t border-border/80">

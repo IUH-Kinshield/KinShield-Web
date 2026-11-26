@@ -12,7 +12,8 @@ interface NavbarProps {
 
 const NAV_ITEMS = [
   { href: '/', label: 'Trang chính' },
-  { href: '/lab', label: 'Phòng Lab' },
+  { href: '/#story', label: 'Cách hoạt động' },
+  { href: '/#scenarios', label: 'Tình huống' },
 ] as const;
 
 export function Navbar({ rightSlot }: NavbarProps) {
@@ -42,8 +43,7 @@ export function Navbar({ rightSlot }: NavbarProps) {
           className="inline-flex items-center gap-1 rounded-full border border-border bg-card/90 p-1 text-xs font-bold shadow-xs"
         >
           {NAV_ITEMS.map((item) => {
-            const active =
-              item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
+            const active = item.href === '/' && pathname === '/';
             return (
               <Link
                 key={item.href}
