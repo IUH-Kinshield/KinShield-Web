@@ -1,6 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
-import { AuthFamilyIllustration } from "@/components/illustrations/KinShieldIllustrations";
 import {
   Card,
   CardContent,
@@ -40,7 +40,23 @@ export function AuthFormShell({ title, description, children }: AuthFormShellPro
               trọng.
             </p>
           </div>
-          <AuthFamilyIllustration className="w-full max-w-md h-auto" />
+          <div className="relative w-full max-w-md overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-lg shadow-black/[0.04]">
+            <div className="relative aspect-[4/3] w-full overflow-hidden">
+              <Image
+                src="/illustrations/auth-family.jpg"
+                alt="Gia đình Việt Nam hạnh phúc trong ngôi nhà mái ngói đỏ được bảo vệ bởi KinShield"
+                fill
+                sizes="448px"
+                className="object-cover anim-ken-burns"
+                priority
+              />
+            </div>
+            <div className="grid grid-cols-3 gap-2 border-t border-border bg-card px-4 py-3 text-center text-[11px] font-bold">
+              <span className="text-primary">Soi X-Ray</span>
+              <span className="text-foreground">Nhắc giọng Việt</span>
+              <span className="text-success-foreground">Giữ tiền 180s</span>
+            </div>
+          </div>
         </aside>
 
         <section className="mx-auto w-full max-w-[460px]">

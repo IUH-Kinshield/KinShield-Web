@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import {
@@ -19,12 +20,9 @@ import { Navbar } from '@/components/Navbar';
 import {
   AudienceIllustration,
   ClosingFamilyCtaIllustration,
-  HeroFamilyShieldIllustration,
-  LayerCoSignIllustration,
-  LayerVoiceIllustration,
-  LayerXRayIllustration,
   ScamScenarioIllustration,
 } from '@/components/illustrations/KinShieldIllustrations';
+import { FamilyStorybook } from '@/components/story/FamilyStorybook';
 
 type AudienceTab = 'parents' | 'children' | 'momo';
 type PreviewStep = 0 | 1 | 2;
@@ -145,8 +143,23 @@ export default function FamilyLandingPage() {
               </a>
             </div>
 
-            <div className="pt-2 max-w-md">
-              <HeroFamilyShieldIllustration />
+            <div className="pt-2 max-w-lg">
+              <div className="relative overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-lg shadow-black/[0.04] group">
+                <div className="relative aspect-[16/9] w-full overflow-hidden">
+                  <Image
+                    src="/illustrations/hero-family.jpg"
+                    alt="Mẹ và con gái Việt Nam bình yên kết nối qua lá chắn trái tim KinShield"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 520px"
+                    className="object-cover anim-ken-burns"
+                    priority
+                  />
+                </div>
+                <div className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-card/90 backdrop-blur-md border border-border text-[11px] font-bold text-foreground shadow-xs">
+                  <span className="w-2 h-2 rounded-full bg-primary anim-soft-pulse" />
+                  Mẹ &amp; Con kết nối bình yên
+                </div>
+              </div>
             </div>
           </div>
 
@@ -257,7 +270,10 @@ export default function FamilyLandingPage() {
           </div>
         </section>
 
-        {/* ==================== 3 LAYERS (QUIET BENTO) ==================== */}
+        {/* ==================== ANIMATED FAMILY STORYBOOK ==================== */}
+        <FamilyStorybook />
+
+        {/* ==================== 3 LAYERS (ILLUSTRATED BENTO) ==================== */}
         <section id="layers" className="space-y-8">
           <div className="flex items-end justify-between gap-4">
             <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
@@ -269,15 +285,23 @@ export default function FamilyLandingPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div className="lg:col-span-6 rounded-3xl bg-zinc-900 dark:bg-card text-zinc-50 border border-zinc-800 dark:border-border p-7 sm:p-8 flex flex-col justify-between gap-6 shadow-xl shadow-black/10">
+            <div className="group lg:col-span-6 rounded-3xl bg-zinc-900 dark:bg-card text-zinc-50 border border-zinc-800 dark:border-border p-7 sm:p-8 flex flex-col justify-between gap-6 shadow-xl shadow-black/10">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-primary">
-                  <span className="w-2 h-2 rounded-full bg-primary" />
+                  <span className="w-2 h-2 rounded-full bg-primary anim-soft-pulse" />
                   Lớp 03 • Đột phá
                 </span>
                 <HeartHandshake className="w-5 h-5 text-primary" />
               </div>
-              <LayerCoSignIllustration className="w-full h-auto" />
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-white/10 bg-zinc-950">
+                <Image
+                  src="/illustrations/layer-cosign.jpg"
+                  alt="Hai bàn tay cha mẹ và con cái kết nối đồng duyệt 180 giây"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 480px"
+                  className="object-cover transition duration-700 group-hover:scale-105"
+                />
+              </div>
               <div className="space-y-2.5">
                 <h3 className="text-2xl sm:text-3xl font-bold font-serif text-white">
                   Hạ nhiệt 3 phút &amp; Con đồng duyệt
@@ -296,9 +320,17 @@ export default function FamilyLandingPage() {
             </div>
 
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div className="craft-card rounded-3xl p-6 flex flex-col justify-between gap-5">
-                <LayerVoiceIllustration className="w-full h-auto" />
-                <div className="space-y-2">
+              <div className="group craft-card rounded-3xl p-5 flex flex-col justify-between gap-5">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border bg-background">
+                  <Image
+                    src="/illustrations/layer-voice.jpg"
+                    alt="Ông bố Việt Nam mở loa ngoài nghe giọng cảnh báo tiếng Việt ấm áp"
+                    fill
+                    sizes="(max-width: 640px) 100vw, 260px"
+                    className="object-cover transition duration-700 group-hover:scale-105"
+                  />
+                </div>
+                <div className="space-y-2 px-1">
                   <div className="flex items-center gap-2 text-xs font-mono font-bold text-primary">
                     <Volume2 className="w-3.5 h-3.5" />
                     LỚP 02 • LIVE
@@ -312,10 +344,18 @@ export default function FamilyLandingPage() {
 
               <Link
                 href="/lab?mode=xray"
-                className="craft-card rounded-3xl p-6 flex flex-col justify-between gap-5 hover:border-primary transition"
+                className="group craft-card rounded-3xl p-5 flex flex-col justify-between gap-5 hover:border-primary transition"
               >
-                <LayerXRayIllustration className="w-full h-auto" />
-                <div className="space-y-2">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border bg-background">
+                  <Image
+                    src="/illustrations/layer-xray.jpg"
+                    alt="Mẹ Việt Nam soi bill giả và mã QR bằng kính lúp hồng KinShield"
+                    fill
+                    sizes="(max-width: 640px) 100vw, 260px"
+                    className="object-cover transition duration-700 group-hover:scale-105"
+                  />
+                </div>
+                <div className="space-y-2 px-1">
                   <div className="flex items-center gap-2 text-xs font-mono font-bold text-warning-foreground">
                     <ScanSearch className="w-3.5 h-3.5" />
                     LỚP 01 • LIVE
