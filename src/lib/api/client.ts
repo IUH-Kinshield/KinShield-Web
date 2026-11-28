@@ -30,7 +30,9 @@ function requiresAuthentication(config: InternalAxiosRequestConfig): boolean {
   return (
     (method === 'get' && path === 'auth/me') ||
     (method === 'post' && path === 'auth/password/change') ||
-    path === 'profile/extras'
+    path === 'profile/extras' ||
+    path === 'xray/analyze' ||
+    path?.startsWith('xray/') === true
   );
 }
 
