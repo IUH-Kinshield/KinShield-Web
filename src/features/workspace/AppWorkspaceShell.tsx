@@ -60,7 +60,8 @@ export function AppWorkspaceShell({ children }: { children: ReactNode }) {
   const [avatarPickerOpen, setAvatarPickerOpen] = useState(false);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
-  const unauthorized = query.isError && isUnauthorizedProfileError(query.error);
+  const unauthorized =
+    !query.isFetching && query.isError && isUnauthorizedProfileError(query.error);
 
   useEffect(() => {
     if (unauthorized || logoutMutation.isSuccess) {

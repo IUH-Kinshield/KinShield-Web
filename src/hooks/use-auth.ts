@@ -19,10 +19,13 @@ import {
 function useSessionMutation<TVariables>(
   mutationFn: (variables: TVariables) => Promise<AuthSession>,
 ) {
+  const queryClient = useQueryClient();
+
   return useMutation({
     mutationFn,
     onSuccess: (session) => {
       saveAccessToken(session.accessToken, session.expiresIn);
+      queryClient.removeQueries({ queryKey: ['auth', 'me'] });
     },
     onError: (error) => toast.error(getApiErrorMessage(error)),
   });
