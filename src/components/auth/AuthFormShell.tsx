@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ShieldCheck } from "lucide-react";
 import {
   Card,
   CardContent,
@@ -21,8 +20,8 @@ export function AuthFormShell({ title, description, children }: AuthFormShellPro
       <div className="mx-auto grid min-h-[calc(100svh-4rem)] w-full max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(380px,460px)] lg:gap-16">
         <aside className="hidden max-w-xl flex-col justify-center gap-8 lg:flex">
           <Link href="/" className="inline-flex w-fit items-center gap-3">
-            <span className="grid size-12 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/20">
-              <ShieldCheck className="size-6" aria-hidden="true" />
+            <span className="grid size-12 place-items-center rounded-2xl bg-white border border-border p-1.5 shadow-md">
+              <Image src="/logo.png" alt="KinShield" width={36} height={36} className="size-9 object-contain" priority />
             </span>
             <span className="text-sm font-extrabold tracking-[0.16em] text-primary">
               KINSHIELD
@@ -62,9 +61,9 @@ export function AuthFormShell({ title, description, children }: AuthFormShellPro
         </aside>
 
         <section className="mx-auto w-full max-w-[460px]">
-          <Link href="/" className="mb-6 inline-flex items-center gap-2 lg:hidden">
-            <span className="grid size-10 place-items-center rounded-full bg-primary text-primary-foreground">
-              <ShieldCheck className="size-5" aria-hidden="true" />
+          <Link href="/" className="mb-6 inline-flex items-center gap-2.5 lg:hidden">
+            <span className="grid size-10 place-items-center rounded-xl bg-white border border-border p-1.5 shadow-xs">
+              <Image src="/logo.png" alt="KinShield" width={28} height={28} className="size-7 object-contain" priority />
             </span>
             <span className="text-xs font-extrabold tracking-[0.16em] text-primary">
               KINSHIELD

@@ -1,12 +1,12 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import {
   PanelLeftClose,
   PanelLeftOpen,
-  ShieldCheck,
   X,
 } from 'lucide-react';
 import { WORKSPACE_SIDEBAR_GROUPS } from '@/features/workspace/sidebar-config';
@@ -33,8 +33,15 @@ export function AppSidebar({ mobileOpen, onCloseMobile }: AppSidebarProps) {
           onClick={closeDrawer}
           className="flex items-center gap-2.5 min-w-0 group"
         >
-          <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-xs">
-            <ShieldCheck className="size-4.5" />
+          <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-1 shadow-xs">
+            <Image
+              src="/logo.png"
+              alt="KinShield"
+              width={24}
+              height={24}
+              className="size-6 object-contain"
+              priority
+            />
           </div>
           {!isCompact && (
             <div className="min-w-0 leading-tight">
