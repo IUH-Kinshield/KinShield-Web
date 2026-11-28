@@ -1,10 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, type ChangeEvent } from 'react';
+import { useEffect, useState, type ChangeEvent } from 'react';
 import {
+  CheckCircle2,
   ChevronDown,
   ImagePlus,
+  Loader2,
   PhoneCall,
   QrCode,
   ScanSearch,
@@ -63,6 +65,67 @@ interface XRayLabPanelProps {
 
 const VND_FORMATTER = new Intl.NumberFormat('vi-VN');
 
+interface Tier1Preview {
+  flags: string[];
+  hasHotRisk: boolean;
+  summary: string;
+}
+
+function runInstantTier1Check(input: {
+  text: string;
+  url: string;
+  hasImage: boolean;
+}): Tier1Preview {
+  const combined = `${input.text} ${input.url}`.toLowerCase();
+  const flags: string[] = [];
+
+  if (/\.apk\b|dichvucong|vneid/i.test(combined)) {
+    flags.push('Nghi dấu hiệu tệp cài đặt .apk hoặc giả mạo VNeID');
+  }
+  if (/otp|mật khẩu|mat khau|6 số|6 so|mã pin|ma pin/i.test(combined)) {
+    flags.push('Phát hiện từ khóa yêu cầu mã OTP hoặc mật khẩu');
+  }
+  if (/\.(xyz|top|tk|vip|buzz|icu)\b|m0mo|evn-|nhantien/i.test(combined)) {
+    flags.push('Đường dẫn có đuôi tên miền hoặc ký tự khả nghi');
+  }
+  if (/000201\d{10,}/.test(combined)) {
+    flags.push('Nhận diện chuỗi mã VietQR — đang kiểm tra toàn vẹn CRC-16');
+  }
+
+  const hasHotRisk = flags.some((flag) => !flag.startsWith('Nhận diện chuỗi mã'));
+  if (flags.length > 0) {
+    return {
+      flags: flags.slice(0, 2),
+      hasHotRisk,
+      summary: hasHotRisk
+        ? 'Phát hiện dấu hiệu đáng ngờ ngay ở tầng lọc nhanh'
+        : flags[0],
+    };
+  }
+
+  return {
+    flags: [],
+    hasHotRisk: false,
+    summary: input.hasImage
+      ? 'Đã tiếp nhận ảnh — chuyển sang Tầng 2 đọc chữ & soi chỉnh sửa'
+      : 'Chưa thấy từ khóa nguy hiểm rõ rệt — đang soi sâu ở Tầng 2',
+  };
+}
+
+function getTier2Steps(hasImage: boolean): readonly string[] {
+  return hasImage
+    ? [
+        'Đọc chữ trên ảnh & soi dấu vết chỉnh sửa (ELA)',
+        'Đối chiếu 22 kịch bản lừa đảo Việt Nam',
+        'AI đang tổng hợp mức cảnh báo cho gia đình',
+      ]
+    : [
+        'Kiểm tra đường dẫn & giải mã VietQR',
+        'Đối chiếu 22 kịch bản lừa đảo Việt Nam',
+        'AI đang tổng hợp mức cảnh báo cho gia đình',
+      ];
+}
+
 function normalizeMime(mime: string): AllowedMime {
   if (mime === 'image/png') return 'image/png';
   if (mime === 'image/webp') return 'image/webp';
@@ -98,12 +161,23 @@ export function XRayLabPanel({ onOpenCallTab }: XRayLabPanelProps) {
   const [imageMime, setImageMime] = useState<AllowedMime>('image/jpeg');
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [scanning, setScanning] = useState(false);
+  const [elapsedMs, setElapsedMs] = useState(0);
+  const [tier1Preview, setTier1Preview] = useState<Tier1Preview | null>(null);
   const [latencyMs, setLatencyMs] = useState<number | null>(null);
   const [result, setResult] = useState<XRayAnalysisResponse | null>(null);
   const [showDetails, setShowDetails] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const canSubmit = Boolean(text.trim() || url.trim() || imageBase64);
+
+  useEffect(() => {
+    if (!scanning) return;
+    const startedAt = performance.now();
+    const timer = window.setInterval(() => {
+      setElapsedMs(Math.round(performance.now() - startedAt));
+    }, 150);
+    return () => window.clearInterval(timer);
+  }, [scanning]);
 
   const handleFileChange = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -134,6 +208,15 @@ export function XRayLabPanel({ onOpenCallTab }: XRayLabPanelProps) {
 
   const runScan = async () => {
     if (!canSubmit || scanning) return;
+    setTier1Preview(
+      runInstantTier1Check({
+        text: text.trim(),
+        url: url.trim(),
+        hasImage: Boolean(imageBase64),
+      }),
+    );
+    setResult(null);
+    setElapsedMs(0);
     setScanning(true);
     setError(null);
     const startedAt = performance.now();
@@ -159,10 +242,16 @@ export function XRayLabPanel({ onOpenCallTab }: XRayLabPanelProps) {
     setText('');
     setUrl('');
     clearImage();
+    setTier1Preview(null);
     setResult(null);
     setError(null);
     setLatencyMs(null);
+    setElapsedMs(0);
   };
+
+  const tier2Progress = Math.min(94, Math.round(18 + 76 * (1 - Math.exp(-elapsedMs / 5000))));
+  const activeTier2Step = elapsedMs < 2400 ? 0 : elapsedMs < 5500 ? 1 : 2;
+  const tier2Steps = getTier2Steps(Boolean(imageBase64));
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
@@ -281,7 +370,100 @@ export function XRayLabPanel({ onOpenCallTab }: XRayLabPanelProps) {
 
       {/* Result Panel */}
       <div className="lg:col-span-7 workspace-card rounded-2xl p-6 min-h-[380px] flex flex-col justify-between">
-        {!result ? (
+        {scanning ? (
+          <div className="space-y-4 anim-fade-up">
+            {/* Tier 1: Instant pre-screen result */}
+            {tier1Preview && (
+              <div
+                className={`rounded-2xl border p-4 space-y-2 ${
+                  tier1Preview.hasHotRisk
+                    ? 'border-amber-300 dark:border-amber-800 bg-amber-50/70 dark:bg-amber-950/25'
+                    : 'border-emerald-200 dark:border-emerald-900 bg-emerald-50/60 dark:bg-emerald-950/20'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-slate-900 dark:text-white">
+                    {tier1Preview.hasHotRisk ? (
+                      <ShieldAlert className="size-4 text-amber-600 dark:text-amber-400" />
+                    ) : (
+                      <CheckCircle2 className="size-4 text-emerald-600 dark:text-emerald-400" />
+                    )}
+                    Tầng 1 · Kiểm tra nhanh
+                  </span>
+                  <span
+                    className={`rounded-md px-2 py-0.5 text-[11px] font-bold ${
+                      tier1Preview.hasHotRisk
+                        ? 'bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200'
+                        : 'bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-200'
+                    }`}
+                  >
+                    {tier1Preview.hasHotRisk ? 'Có dấu hiệu nóng' : 'Xong · < 50ms'}
+                  </span>
+                </div>
+                <p className="text-sm font-medium text-slate-800 dark:text-slate-200">
+                  {tier1Preview.summary}
+                </p>
+                {tier1Preview.flags.length > 0 && (
+                  <ul className="space-y-0.5 text-xs text-slate-700 dark:text-slate-300">
+                    {tier1Preview.flags.map((flag) => (
+                      <li key={flag}>• {flag}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+
+            {/* Tier 2: Live AI progress */}
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 p-5 space-y-4">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
+                  <Loader2 className="size-4 text-primary animate-spin" />
+                  Tầng 2 · AI đang soi chuyên sâu
+                </span>
+                <span className="font-mono text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  {(elapsedMs / 1000).toFixed(1)}s · {tier2Progress}%
+                </span>
+              </div>
+
+              <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+                <div
+                  className="h-full rounded-full bg-primary transition-all duration-300 ease-out"
+                  style={{ width: `${tier2Progress}%` }}
+                />
+              </div>
+
+              <ul className="space-y-2.5 text-xs">
+                {tier2Steps.map((step, index) => {
+                  const done = index < activeTier2Step;
+                  const active = index === activeTier2Step;
+                  return (
+                    <li
+                      key={step}
+                      className={`flex items-center gap-2.5 transition-colors ${
+                        active
+                          ? 'font-semibold text-slate-900 dark:text-white'
+                          : done
+                            ? 'text-emerald-700 dark:text-emerald-300'
+                            : 'text-slate-400 dark:text-slate-500'
+                      }`}
+                    >
+                      {done ? (
+                        <CheckCircle2 className="size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                      ) : active ? (
+                        <Loader2 className="size-4 shrink-0 text-primary animate-spin" />
+                      ) : (
+                        <span className="size-4 shrink-0 inline-flex items-center justify-center">
+                          <span className="size-1.5 rounded-full bg-slate-300 dark:bg-slate-600" />
+                        </span>
+                      )}
+                      <span>{step}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </div>
+        ) : !result ? (
           <div className="flex-1 flex flex-col items-center justify-center text-center py-12 space-y-2.5">
             <div className="size-11 rounded-xl bg-slate-100 dark:bg-slate-800 text-primary flex items-center justify-center">
               <Sparkles className="size-5" />
