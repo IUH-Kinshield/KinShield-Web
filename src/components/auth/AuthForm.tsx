@@ -117,7 +117,7 @@ export function AuthForm({ flow }: AuthFormProps) {
           {
             onSuccess: () => {
               resetForm();
-              router.replace("/profile");
+              router.replace("/app/general");
             },
           },
         );

@@ -29,7 +29,8 @@ function requiresAuthentication(config: InternalAxiosRequestConfig): boolean {
 
   return (
     (method === 'get' && path === 'auth/me') ||
-    (method === 'post' && path === 'auth/password/change')
+    (method === 'post' && path === 'auth/password/change') ||
+    path === 'profile/extras'
   );
 }
 

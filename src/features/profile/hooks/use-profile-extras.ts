@@ -1,6 +1,7 @@
 'use client';
 
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { profileExtrasApi } from '@/features/profile/api/profile-extras-api';
 import {
   appendActivityLog,
   buildEmergencyContact,
@@ -20,20 +21,74 @@ import type {
   UserProfileExtras,
 } from '@/features/profile/types';
 
+type ProfileSyncStatus = 'idle' | 'syncing' | 'synced' | 'offline';
+
 export function useProfileExtras(userId: string, displayName: string) {
   const [extras, setExtras] = useState<UserProfileExtras>(() =>
     loadUserProfileExtras(userId, displayName),
   );
+  const [syncStatus, setSyncStatus] = useState<ProfileSyncStatus>('syncing');
+
+  const extrasRef = useRef<UserProfileExtras>(extras);
+  const hasLocalMutationRef = useRef(false);
+  const syncSeqRef = useRef(0);
+
+  // Đồng bộ hồ sơ phụ từ KinShield-Core khi mở trang (fallback êm ái về bộ nhớ cục bộ nếu offline).
+  useEffect(() => {
+    let cancelled = false;
+    hasLocalMutationRef.current = false;
+
+    void profileExtrasApi
+      .getExtras(displayName)
+      .then((serverExtras) => {
+        if (cancelled || hasLocalMutationRef.current) return;
+        extrasRef.current = serverExtras;
+        setExtras(serverExtras);
+        saveUserProfileExtras(userId, serverExtras);
+        setSyncStatus('synced');
+      })
+      .catch(() => {
+        if (cancelled || hasLocalMutationRef.current) return;
+        setSyncStatus('offline');
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [displayName, userId]);
+
+  const syncToBackend = useCallback(
+    (next: UserProfileExtras) => {
+      const seq = ++syncSeqRef.current;
+      setSyncStatus('syncing');
+
+      void profileExtrasApi
+        .updateExtras(next, displayName)
+        .then((saved) => {
+          if (syncSeqRef.current !== seq) return;
+          extrasRef.current = saved;
+          setExtras(saved);
+          saveUserProfileExtras(userId, saved);
+          setSyncStatus('synced');
+        })
+        .catch(() => {
+          if (syncSeqRef.current !== seq) return;
+          setSyncStatus('offline');
+        });
+    },
+    [displayName, userId],
+  );
 
   const commit = useCallback(
     (updater: (prev: UserProfileExtras) => UserProfileExtras) => {
-      setExtras((prev) => {
-        const next = updater(prev);
-        saveUserProfileExtras(userId, next);
-        return next;
-      });
+      hasLocalMutationRef.current = true;
+      const next = updater(extrasRef.current);
+      extrasRef.current = next;
+      setExtras(next);
+      saveUserProfileExtras(userId, next);
+      syncToBackend(next);
     },
-    [userId],
+    [syncToBackend, userId],
   );
 
   const setCustomAvatar = useCallback(
@@ -197,14 +252,35 @@ export function useProfileExtras(userId: string, displayName: string) {
   );
 
   const resetExtras = useCallback(() => {
-    commit(() => ({
+    hasLocalMutationRef.current = true;
+    const next = {
       ...createDefaultUserProfileExtras(displayName),
       activityLog: appendActivityLog([], 'Khôi phục thiết lập hồ sơ mặc định'),
-    }));
-  }, [commit, displayName]);
+    };
+    extrasRef.current = next;
+    setExtras(next);
+    saveUserProfileExtras(userId, next);
+
+    const seq = ++syncSeqRef.current;
+    setSyncStatus('syncing');
+    void profileExtrasApi
+      .resetExtras(displayName)
+      .then((serverDefault) => {
+        if (syncSeqRef.current !== seq) return;
+        extrasRef.current = serverDefault;
+        setExtras(serverDefault);
+        saveUserProfileExtras(userId, serverDefault);
+        setSyncStatus('synced');
+      })
+      .catch(() => {
+        if (syncSeqRef.current !== seq) return;
+        setSyncStatus('offline');
+      });
+  }, [displayName, userId]);
 
   return {
     extras,
+    syncStatus,
     setCustomAvatar,
     selectAvatarPreset,
     clearAvatar,
