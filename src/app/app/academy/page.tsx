@@ -87,7 +87,7 @@ export default function AppAcademyPage() {
       </div>
 
       {/* 5 Golden Rules Interactive Checklist */}
-      <Card className="storybook-card rounded-[2rem]">
+      <Card className="workspace-card rounded-2xl">
         <CardHeader>
           <CardTitle className="font-serif text-xl flex items-center gap-2">
             <ShieldCheck className="size-5 text-primary" />
@@ -140,7 +140,7 @@ export default function AppAcademyPage() {
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {SCAM_PLAYBOOKS.map((item) => (
-            <Card key={item.id} className="storybook-card rounded-[1.75rem] flex flex-col">
+            <Card key={item.id} className="workspace-card rounded-2xl flex flex-col">
               <CardHeader className="pb-2">
                 <span className="inline-flex w-fit rounded-full bg-primary/10 px-3 py-1 text-[11px] font-extrabold text-primary">
                   {item.tag}
@@ -155,8 +155,8 @@ export default function AppAcademyPage() {
                 </ul>
 
                 <div className="space-y-3">
-                  <div className="rounded-2xl bg-story-butter/75 border border-border px-3.5 py-2.5 text-xs font-semibold text-foreground">
-                    Cách xử lý: {item.action}
+                  <div className="rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 px-3.5 py-2.5 text-xs font-medium text-amber-950 dark:text-amber-200">
+                    <strong className="font-bold">Cách xử lý:</strong> {item.action}
                   </div>
                   <Link
                     href={item.href}

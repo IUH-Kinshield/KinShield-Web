@@ -49,7 +49,7 @@ export default function AppFamilyPage() {
       </div>
 
       {/* Co-sign Threshold Selector */}
-      <Card className="storybook-card rounded-[2rem]">
+      <Card className="workspace-card rounded-2xl">
         <CardHeader>
           <CardTitle className="font-serif text-xl flex items-center gap-2">
             <Wallet className="size-5 text-primary" />
@@ -138,7 +138,7 @@ export default function AppFamilyPage() {
       </Card>
 
       {/* Family Contacts Overview */}
-      <Card className="storybook-card rounded-[2rem]">
+      <Card className="workspace-card rounded-2xl">
         <CardHeader className="flex flex-row items-center justify-between gap-3">
           <div>
             <CardTitle className="font-serif text-xl flex items-center gap-2">

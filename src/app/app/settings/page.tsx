@@ -40,7 +40,7 @@ export default function AppSettingsPage() {
         onResetExtras={resetExtras}
       />
 
-      <Card className="storybook-card rounded-[2rem]">
+      <Card className="workspace-card rounded-2xl">
         <CardHeader>
           <CardTitle className="font-serif text-xl">Bảo mật đăng nhập</CardTitle>
           <CardDescription>
