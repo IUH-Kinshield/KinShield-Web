@@ -13,13 +13,14 @@ interface UserAvatarDisplayProps {
   customDataUrl: string | null;
   presetId: AvatarPresetId | null;
   frame: AvatarFrameTone;
-  size?: 'md' | 'lg' | 'xl';
+  size?: 'sm' | 'md' | 'lg' | 'xl';
 }
 
 const SIZE_MAP = {
-  md: { box: 'size-12', emoji: 'text-2xl', text: 'text-sm', px: 48 },
-  lg: { box: 'size-20', emoji: 'text-4xl', text: 'text-xl', px: 80 },
-  xl: { box: 'size-24 sm:size-28', emoji: 'text-5xl', text: 'text-2xl', px: 112 },
+  sm: { box: 'size-8', emoji: 'text-base', text: 'text-xs', px: 32, ring: 'ring-2 ring-offset-1' },
+  md: { box: 'size-12', emoji: 'text-2xl', text: 'text-sm', px: 48, ring: 'ring-2 ring-offset-2' },
+  lg: { box: 'size-20', emoji: 'text-4xl', text: 'text-xl', px: 80, ring: 'ring-4 ring-offset-2' },
+  xl: { box: 'size-24 sm:size-28', emoji: 'text-5xl', text: 'text-2xl', px: 112, ring: 'ring-4 ring-offset-2' },
 } as const;
 
 export function UserAvatarDisplay({
@@ -38,7 +39,7 @@ export function UserAvatarDisplay({
 
   return (
     <div
-      className={`relative ${dims.box} shrink-0 overflow-hidden rounded-full ring-4 ${frameSpec.ringClass} ring-offset-2 ring-offset-card shadow-md flex items-center justify-center ${
+      className={`relative ${dims.box} shrink-0 overflow-hidden rounded-full ${dims.ring} ${frameSpec.ringClass} ring-offset-card shadow-xs flex items-center justify-center ${
         preset ? preset.bgClass : 'bg-story-blush'
       }`}
     >

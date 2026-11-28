@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/card';
 import { AvatarPickerModal } from '@/features/profile/components/AvatarPickerModal';
 import { AppSidebar } from '@/features/workspace/AppSidebar';
+import { AppTopbar } from '@/features/workspace/AppTopbar';
 import {
   AppWorkspaceProvider,
   useAppWorkspace,
@@ -57,6 +58,7 @@ export function AppWorkspaceShell({ children }: { children: ReactNode }) {
   const query = useCurrentUser();
   const logoutMutation = useLogout();
   const [avatarPickerOpen, setAvatarPickerOpen] = useState(false);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
   const unauthorized = query.isError && isUnauthorizedProfileError(query.error);
 
@@ -76,9 +78,9 @@ export function AppWorkspaceShell({ children }: { children: ReactNode }) {
 
   if (query.isPending || unauthorized) {
     return (
-      <main className="grid min-h-svh place-items-center viet-craft-bg px-4 py-8">
-        <Card className="storybook-card w-full max-w-md rounded-[2rem]">
-          <CardContent className="flex items-center gap-3 p-6 text-sm text-muted-foreground">
+      <main className="grid min-h-svh place-items-center workspace-canvas px-4 py-8">
+        <Card className="workspace-card w-full max-w-md rounded-2xl">
+          <CardContent className="flex items-center gap-3 p-6 text-sm text-slate-600 dark:text-slate-300">
             <ShieldCheck className="size-5 animate-pulse text-primary" aria-hidden="true" />
             <p role="status" aria-live="polite">
               {unauthorized
@@ -93,20 +95,20 @@ export function AppWorkspaceShell({ children }: { children: ReactNode }) {
 
   if (query.isError) {
     return (
-      <main className="grid min-h-svh place-items-center viet-craft-bg px-4 py-8">
-        <Card className="storybook-card w-full max-w-md rounded-[2rem]">
+      <main className="grid min-h-svh place-items-center workspace-canvas px-4 py-8">
+        <Card className="workspace-card w-full max-w-md rounded-2xl">
           <CardHeader>
-            <CardTitle className="font-serif text-2xl text-foreground">
+            <CardTitle className="font-sans text-xl font-bold text-slate-900 dark:text-white">
               Không thể kết nối không gian làm việc
             </CardTitle>
-            <CardDescription className="leading-6 text-muted-foreground">
+            <CardDescription className="leading-6 text-slate-600 dark:text-slate-400">
               Vui lòng kiểm tra kết nối mạng rồi thử lại.
             </CardDescription>
           </CardHeader>
           <CardContent>
             <Button
               onClick={() => void query.refetch()}
-              className="h-11 w-full rounded-full bg-primary font-bold text-primary-foreground hover:bg-primary/90"
+              className="h-10 w-full rounded-lg bg-primary font-semibold text-primary-foreground hover:bg-primary/90"
             >
               Thử lại
             </Button>
@@ -123,11 +125,17 @@ export function AppWorkspaceShell({ children }: { children: ReactNode }) {
       onLogout={handleLogout}
       openAvatarPicker={handleOpenAvatarPicker}
     >
-      <div className="flex min-h-svh viet-craft-bg text-foreground">
-        <AppSidebar />
-        <main className="min-w-0 flex-1 px-4 py-6 sm:px-8 sm:py-8 pb-24 lg:pb-12">
-          <div className="mx-auto max-w-5xl">{children}</div>
-        </main>
+      <div className="flex min-h-svh workspace-canvas">
+        <AppSidebar
+          mobileOpen={mobileSidebarOpen}
+          onCloseMobile={() => setMobileSidebarOpen(false)}
+        />
+        <div className="flex min-w-0 flex-1 flex-col">
+          <AppTopbar onOpenMobileSidebar={() => setMobileSidebarOpen(true)} />
+          <main className="min-w-0 flex-1 px-4 py-6 sm:px-8 sm:py-7 pb-12">
+            <div className="mx-auto max-w-5xl">{children}</div>
+          </main>
+        </div>
       </div>
       <WorkspaceAvatarDialog
         open={avatarPickerOpen}
