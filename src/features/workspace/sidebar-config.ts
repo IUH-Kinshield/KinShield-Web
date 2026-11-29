@@ -1,6 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
 import {
-  BookHeart,
   LayoutDashboard,
   PhoneCall,
   ScanSearch,
@@ -44,28 +43,16 @@ export const WORKSPACE_SIDEBAR_GROUPS: readonly SidebarNavGroup[] = [
       {
         href: '/app/calls',
         label: 'Bảo vệ cuộc gọi',
-        description: 'Cảnh báo giọng nói & thử đồng duyệt',
+        description: 'Can thiệp giọng nói Voice AI & SOS',
         icon: PhoneCall,
         badge: 'Lớp 2',
       },
       {
         href: '/app/family',
         label: 'Vòng tròn Gia đình',
-        description: 'Ngưỡng hỏi ý con & bảo vệ người thân',
+        description: 'Ngưỡng hỏi ý con & đồng duyệt giao dịch',
         icon: Users,
         badge: 'Lớp 3',
-      },
-    ],
-  },
-  {
-    id: 'vault',
-    title: 'Kho an toàn',
-    items: [
-      {
-        href: '/app/contacts',
-        label: 'Danh bạ & STK tin cậy',
-        description: 'Số khẩn cấp, đường dây nóng & STK nhà',
-        icon: BookHeart,
       },
     ],
   },

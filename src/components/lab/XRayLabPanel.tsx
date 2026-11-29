@@ -569,11 +569,11 @@ export function XRayLabPanel({ onOpenCallTab }: XRayLabPanelProps) {
               {result.riskScore >= 50 && (
                 <div className="pt-1 flex flex-wrap items-center gap-2.5">
                   <Link
-                    href="/app/contacts"
+                    href="/app/family"
                     className="inline-flex h-10 items-center gap-1.5 px-4 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs transition"
                   >
                     <PhoneCall className="size-3.5" />
-                    Gọi xác minh người thân
+                    Vòng tròn Gia đình
                   </Link>
                   <button
                     type="button"

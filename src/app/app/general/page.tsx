@@ -6,12 +6,11 @@ import {
   Camera,
   CheckCircle2,
   Clock,
-  Landmark,
   PhoneCall,
   ScanSearch,
-  ShieldCheck,
   Users,
 } from 'lucide-react';
+import { useFamilies } from '@/features/call-protection/hooks/use-call-protection';
 import { UserAvatarDisplay } from '@/features/profile/components/UserAvatarDisplay';
 import { formatVnd } from '@/features/profile/profile-extras-logic';
 import { useAppWorkspace } from '@/features/workspace/AppWorkspaceContext';
@@ -33,6 +32,8 @@ function formatActivityTime(iso: string): string {
 
 export default function AppGeneralPage() {
   const { user, extras, safety, syncStatus, openAvatarPicker } = useAppWorkspace();
+  const familiesQuery = useFamilies();
+  const families = familiesQuery.data ?? [];
   const displayName = extras.nickname || user.displayName;
   const bodySize = extras.preferences.largeTextMode ? 'text-base' : 'text-sm';
 
@@ -42,8 +43,8 @@ export default function AppGeneralPage() {
       layer: 'Lớp 1',
       title: 'Soi 1 chạm X-Ray',
       status: 'Sẵn sàng kiểm tra',
-      detail: 'Dán tin nhắn, đường link, ảnh chụp màn hình hoặc mã VietQR để kiểm tra lừa đảo.',
-      cta: 'Mở công cụ soi',
+      detail: 'Dán tin nhắn, đường link, ảnh chụp màn hình hoặc mã VietQR để AI soi lừa đảo.',
+      cta: 'Mở Soi 1 chạm X-Ray',
       active: true,
       icon: ScanSearch,
     },
@@ -51,23 +52,26 @@ export default function AppGeneralPage() {
       href: '/app/calls',
       layer: 'Lớp 2',
       title: 'Cảnh báo cuộc gọi',
-      status: extras.preferences.voiceAlertsEnabled ? 'Đang bật loa Việt' : 'Đang tắt loa',
-      detail: extras.preferences.blockOtpInCalls
-        ? 'Cảnh báo khi người lạ nhắc đọc mã OTP trong lúc nghe máy.'
-        : 'Chưa bật nhắc chặn đọc OTP trong cuộc gọi.',
-      cta: 'Kiểm tra cuộc gọi',
-      active: extras.preferences.voiceAlertsEnabled && extras.preferences.blockOtpInCalls,
+      status: extras.preferences.voiceAlertsEnabled
+        ? 'Loa cảnh báo tiếng Việt: Bật'
+        : 'Loa cảnh báo tiếng Việt: Tắt',
+      detail: 'Phân tích lời thoại realtime qua /call-monitor, tự phát giọng cảnh báo & bắn SOS.',
+      cta: 'Mở Bảo vệ cuộc gọi',
+      active: extras.preferences.voiceAlertsEnabled,
       icon: PhoneCall,
     },
     {
       href: '/app/family',
       layer: 'Lớp 3',
-      title: 'Hỏi ý người thân',
+      title: 'Vòng tròn Gia đình',
       status: extras.preferences.coSignAlertEnabled
-        ? `Ngưỡng ${formatVnd(extras.preferences.coSignThresholdVnd)}`
+        ? `Đồng duyệt từ ${formatVnd(extras.preferences.coSignThresholdVnd)}`
         : 'Đang tạm tắt',
-      detail: `${extras.emergencyContacts.length} liên hệ khẩn cấp · ${extras.trustedAccounts.length} STK tin cậy đã lưu.`,
-      cta: 'Thiết lập gia đình',
+      detail:
+        families.length > 0
+          ? `${families.length} vòng tròn gia đình đã kết nối đồng bộ với Mobile.`
+          : 'Tạo hoặc tham gia gia đình để đồng duyệt giao dịch lớn & nhận SOS.',
+      cta: 'Mở Vòng tròn Gia đình',
       active: extras.preferences.coSignAlertEnabled,
       icon: Users,
     },
@@ -253,125 +257,42 @@ export default function AppGeneralPage() {
         </div>
       </section>
 
-      {/* Bottom 2-Column Section: Family Vault + Recent Activity */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        {/* Left: Emergency Contacts + Trusted Accounts + Golden Rules Strip */}
-        <section className="lg:col-span-7 workspace-card rounded-2xl p-5 space-y-4">
-          <div className="flex items-center justify-between gap-3">
-            <div>
-              <h2 className="font-sans text-base font-bold text-slate-950 dark:text-white flex items-center gap-2">
-                <ShieldCheck className="size-4 text-primary" />
-                Kho an toàn gia đình
-              </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Số gọi khẩn cấp và tài khoản ngân hàng tin cậy của gia đình.
-              </p>
-            </div>
-            <Link
-              href="/app/contacts"
-              className="inline-flex h-8 shrink-0 items-center justify-center rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 transition"
-            >
-              Quản lý
-            </Link>
-          </div>
+      {/* Recent Activity Feed */}
+      <section className="workspace-card rounded-2xl p-5 flex flex-col">
+        <div className="pb-3 border-b border-slate-100 dark:border-slate-800">
+          <h2 className="font-sans text-base font-bold text-slate-950 dark:text-white flex items-center gap-2">
+            <Clock className="size-4 text-primary" />
+            Nhật ký gần đây
+          </h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            Các thay đổi cài đặt và bảo vệ mới nhất.
+          </p>
+        </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 p-4 space-y-2.5">
-              <p className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                <PhoneCall className="size-3.5 text-primary" />
-                Liên hệ khẩn cấp ({extras.emergencyContacts.length})
-              </p>
-              {extras.emergencyContacts.length === 0 ? (
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Chưa có số người thân. Thêm ít nhất 1 người để gọi xác minh ngay khi gặp cuộc gọi
-                  lạ.
-                </p>
-              ) : (
-                <ul className="divide-y divide-slate-200/80 dark:divide-slate-800">
-                  {extras.emergencyContacts.slice(0, 3).map((contact) => (
-                    <li
-                      key={contact.id}
-                      className="flex items-center justify-between gap-2 py-2 first:pt-0 last:pb-0 text-xs"
-                    >
-                      <span className="truncate font-semibold text-slate-900 dark:text-slate-100">
-                        {contact.name} ({contact.relation})
-                      </span>
-                      <a
-                        href={`tel:${contact.phone}`}
-                        className="shrink-0 font-mono font-bold text-primary hover:underline"
-                      >
-                        {contact.phone}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 p-4 space-y-2.5">
-              <p className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                <Landmark className="size-3.5 text-primary" />
-                STK tin cậy ({extras.trustedAccounts.length})
-              </p>
-              {extras.trustedAccounts.length === 0 ? (
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Lưu sẵn số tài khoản ngân hàng của con cháu để đối chiếu trước khi chuyển tiền.
-                </p>
-              ) : (
-                <ul className="divide-y divide-slate-200/80 dark:divide-slate-800">
-                  {extras.trustedAccounts.slice(0, 3).map((acc) => (
-                    <li key={acc.id} className="py-2 first:pt-0 last:pb-0 text-xs">
-                      <p className="truncate font-semibold text-slate-900 dark:text-slate-100">
-                        {acc.ownerName} · {acc.bankName}
-                      </p>
-                      <p className="font-mono text-slate-600 dark:text-slate-400">
-                        {acc.accountNumber}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </div>
-        </section>
-
-        {/* Right: Clean Divided Activity Feed */}
-        <section className="lg:col-span-5 workspace-card rounded-2xl p-5 flex flex-col">
-          <div className="pb-3 border-b border-slate-100 dark:border-slate-800">
-            <h2 className="font-sans text-base font-bold text-slate-950 dark:text-white flex items-center gap-2">
-              <Clock className="size-4 text-primary" />
-              Nhật ký gần đây
-            </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Các thay đổi cài đặt và bảo vệ mới nhất.
+        <div className="flex-1 pt-2">
+          {extras.activityLog.length === 0 ? (
+            <p className="py-6 text-xs text-slate-500 dark:text-slate-400 text-center">
+              Chưa có hoạt động nào được ghi nhận.
             </p>
-          </div>
-
-          <div className="flex-1 pt-2">
-            {extras.activityLog.length === 0 ? (
-              <p className="py-6 text-xs text-slate-500 dark:text-slate-400 text-center">
-                Chưa có hoạt động nào được ghi nhận.
-              </p>
-            ) : (
-              <ul className="divide-y divide-slate-100 dark:divide-slate-800">
-                {extras.activityLog.slice(0, 6).map((item) => (
-                  <li
-                    key={item.id}
-                    className="flex items-start justify-between gap-3 py-3 text-xs"
-                  >
-                    <span className="font-medium text-slate-800 dark:text-slate-200 leading-snug">
-                      {item.message}
-                    </span>
-                    <span className="shrink-0 font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                      {formatActivityTime(item.timestamp)}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </section>
-      </div>
+          ) : (
+            <ul className="divide-y divide-slate-100 dark:divide-slate-800">
+              {extras.activityLog.slice(0, 6).map((item) => (
+                <li
+                  key={item.id}
+                  className="flex items-start justify-between gap-3 py-3 text-xs"
+                >
+                  <span className="font-medium text-slate-800 dark:text-slate-200 leading-snug">
+                    {item.message}
+                  </span>
+                  <span className="shrink-0 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                    {formatActivityTime(item.timestamp)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
     </div>
   );
 }

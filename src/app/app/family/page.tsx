@@ -1,11 +1,13 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
   BellRing,
+  Loader2,
   PhoneCall,
-  ShieldCheck,
+  Plus,
   Users,
   Wallet,
 } from 'lucide-react';
@@ -18,6 +20,10 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import {
+  useCreateFamily,
+  useFamilies,
+} from '@/features/call-protection/hooks/use-call-protection';
+import {
   formatVnd,
   THRESHOLD_OPTIONS_VND,
 } from '@/features/profile/profile-extras-logic';
@@ -26,10 +32,27 @@ import { useAppWorkspace } from '@/features/workspace/AppWorkspaceContext';
 export default function AppFamilyPage() {
   const { extras, updatePreferences } = useAppWorkspace();
   const prefs = extras.preferences;
+  const familiesQuery = useFamilies();
+  const createFamilyMutation = useCreateFamily();
+  const families = familiesQuery.data ?? [];
+  const [familyName, setFamilyName] = useState('');
 
   const handleThreshold = (value: number) => {
     updatePreferences({ coSignThresholdVnd: value });
     toast.success(`Đã đặt ngưỡng hỏi ý người thân: ${formatVnd(value)}`);
+  };
+
+  const handleCreateFamily = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = familyName.trim();
+    if (!trimmed) return;
+    try {
+      const created = await createFamilyMutation.mutateAsync(trimmed);
+      setFamilyName('');
+      toast.success(`Đã tạo vòng tròn gia đình "${created.name}".`);
+    } catch {
+      toast.error('Không thể tạo gia đình. Vui lòng thử lại.');
+    }
   };
 
   return (
@@ -43,12 +66,12 @@ export default function AppFamilyPage() {
           Thiết lập Bảo vệ Chung cho Cả Nhà
         </h1>
         <p className="text-sm text-muted-foreground">
-          Khi giao dịch vượt ngưỡng an toàn hoặc xuất hiện cuộc gọi nghi ngờ, KinShield nhắc ông bà
-          hỏi ý kiến con cháu trước khi bấm chuyển tiền.
+          Ghép đôi cha mẹ với người bảo vệ, đặt ngưỡng giao dịch cần đồng duyệt và kết nối cảnh báo
+          SOS giữa các thành viên.
         </p>
       </div>
 
-      {/* Co-sign Threshold Selector */}
+      {/* Co-sign Threshold & Toggle */}
       <Card className="workspace-card rounded-2xl">
         <CardHeader>
           <CardTitle className="font-serif text-xl flex items-center gap-2">
@@ -81,115 +104,124 @@ export default function AppFamilyPage() {
             })}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
-            <button
-              type="button"
-              onClick={() =>
-                updatePreferences({ coSignAlertEnabled: !prefs.coSignAlertEnabled })
-              }
-              className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-background/70 p-4 text-left hover:border-primary/45 transition cursor-pointer"
+          <button
+            type="button"
+            onClick={() =>
+              updatePreferences({ coSignAlertEnabled: !prefs.coSignAlertEnabled })
+            }
+            className="flex w-full items-center justify-between gap-3 rounded-2xl border border-border bg-background/70 p-4 text-left hover:border-primary/45 transition cursor-pointer"
+          >
+            <div>
+              <p className="text-sm font-extrabold text-foreground flex items-center gap-1.5">
+                <BellRing className="size-4 text-primary" />
+                Nhắc hỏi ý người thân khi chuyển tiền lớn
+              </p>
+              <p className="text-xs text-muted-foreground mt-0.5">
+                Tự động bật cảnh báo đồng duyệt từ {formatVnd(prefs.coSignThresholdVnd)} trở lên.
+              </p>
+            </div>
+            <span
+              className={`shrink-0 rounded-full px-3 py-1 text-xs font-extrabold ${
+                prefs.coSignAlertEnabled
+                  ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                  : 'bg-secondary text-muted-foreground'
+              }`}
             >
-              <div>
-                <p className="text-sm font-extrabold text-foreground flex items-center gap-1.5">
-                  <BellRing className="size-4 text-primary" />
-                  Nhắc hỏi ý con khi chuyển khoản lớn
-                </p>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  Tự động bật cảnh báo đồng duyệt khi vượt ngưỡng trên.
-                </p>
-              </div>
-              <span
-                className={`shrink-0 rounded-full px-3 py-1 text-xs font-extrabold ${
-                  prefs.coSignAlertEnabled
-                    ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                    : 'bg-secondary text-muted-foreground'
-                }`}
-              >
-                {prefs.coSignAlertEnabled ? 'Đang bật' : 'Đã tắt'}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => updatePreferences({ blockOtpInCalls: !prefs.blockOtpInCalls })}
-              className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-background/70 p-4 text-left hover:border-primary/45 transition cursor-pointer"
-            >
-              <div>
-                <p className="text-sm font-extrabold text-foreground flex items-center gap-1.5">
-                  <ShieldCheck className="size-4 text-primary" />
-                  Chặn nhắc đọc mã OTP khi nghe máy
-                </p>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  Cảnh báo ngay nếu người lạ hỏi mã xác thực ngân hàng.
-                </p>
-              </div>
-              <span
-                className={`shrink-0 rounded-full px-3 py-1 text-xs font-extrabold ${
-                  prefs.blockOtpInCalls
-                    ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                    : 'bg-secondary text-muted-foreground'
-                }`}
-              >
-                {prefs.blockOtpInCalls ? 'Đang bật' : 'Đã tắt'}
-              </span>
-            </button>
-          </div>
+              {prefs.coSignAlertEnabled ? 'Đang bật' : 'Đã tắt'}
+            </span>
+          </button>
         </CardContent>
       </Card>
 
-      {/* Family Contacts Overview */}
+      {/* Real Core Families */}
       <Card className="workspace-card rounded-2xl">
-        <CardHeader className="flex flex-row items-center justify-between gap-3">
+        <CardHeader className="flex flex-wrap flex-row items-center justify-between gap-3">
           <div>
             <CardTitle className="font-serif text-xl flex items-center gap-2">
-              <PhoneCall className="size-5 text-primary" />
-              Người bảo vệ trong gia đình ({extras.emergencyContacts.length})
+              <Users className="size-5 text-primary" />
+              Vòng tròn Gia đình đã kết nối ({families.length})
             </CardTitle>
             <CardDescription>
-              Những người thân được gọi kiểm chứng ngay khi có dấu hiệu bất thường.
+              Đồng bộ trực tiếp với KinShield Core và ứng dụng Mobile.
             </CardDescription>
           </div>
           <Link
-            href="/app/contacts"
+            href="/app/calls"
             className="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-full bg-primary px-4 text-xs font-bold text-primary-foreground shadow-sm hover:bg-primary/90 transition"
           >
-            Thêm / sửa danh bạ
+            <PhoneCall className="size-3.5" />
+            Mở Lớp 2 Cuộc gọi
             <ArrowRight className="size-3.5" />
           </Link>
         </CardHeader>
-        <CardContent>
-          {extras.emergencyContacts.length === 0 ? (
+        <CardContent className="space-y-4">
+          {familiesQuery.isPending ? (
+            <div className="flex items-center gap-2 text-xs text-muted-foreground py-4">
+              <Loader2 className="size-4 animate-spin text-primary" />
+              Đang tải danh sách gia đình...
+            </div>
+          ) : families.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-border p-6 text-center space-y-2">
               <p className="text-sm font-bold text-foreground">
-                Chưa có người thân nào trong danh sách bảo vệ
+                Chưa có vòng tròn gia đình nào
               </p>
               <p className="text-xs text-muted-foreground">
-                Hãy thêm số điện thoại của con cái hoặc vợ/chồng ở mục Danh bạ &amp; STK tin cậy.
+                Tạo gia đình mới ngay bên dưới để kích hoạt bảo vệ cuộc gọi (Lớp 2) và đồng duyệt
+                giao dịch (Lớp 3).
               </p>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {extras.emergencyContacts.map((contact) => (
+              {families.map((family) => (
                 <div
-                  key={contact.id}
-                  className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-background/70 px-4 py-3"
+                  key={family.id}
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-background/70 px-4 py-3.5"
                 >
                   <div className="min-w-0">
                     <p className="truncate text-sm font-extrabold text-foreground">
-                      {contact.name}
+                      {family.name}
                     </p>
-                    <p className="text-xs text-muted-foreground">{contact.relation}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {family.viewerRole === 'PARENT'
+                        ? 'Vai trò: Cha Mẹ (PARENT)'
+                        : 'Vai trò: Người bảo vệ (GUARDIAN)'}
+                    </p>
                   </div>
-                  <a
-                    href={`tel:${contact.phone}`}
-                    className="shrink-0 rounded-full bg-primary/10 px-3 py-1.5 font-mono text-xs font-extrabold text-primary hover:bg-primary hover:text-primary-foreground transition"
+                  <Link
+                    href="/app/calls"
+                    className="shrink-0 rounded-full bg-primary/10 px-3 py-1.5 text-xs font-extrabold text-primary hover:bg-primary hover:text-primary-foreground transition"
                   >
-                    {contact.phone}
-                  </a>
+                    {family.viewerRole === 'PARENT' ? 'Bảo vệ gọi' : 'Hộp thư SOS'}
+                  </Link>
                 </div>
               ))}
             </div>
           )}
+
+          <form
+            onSubmit={(e) => void handleCreateFamily(e)}
+            className="flex flex-col sm:flex-row gap-2.5 pt-2 border-t border-border"
+          >
+            <input
+              type="text"
+              value={familyName}
+              onChange={(e) => setFamilyName(e.target.value)}
+              placeholder="Tên gia đình mới (vd: Gia đình ông bà Lan)..."
+              className="flex-1 rounded-xl border border-border bg-background px-3.5 py-2 text-sm outline-none focus:border-primary"
+            />
+            <button
+              type="submit"
+              disabled={createFamilyMutation.isPending || !familyName.trim()}
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-extrabold text-primary-foreground hover:opacity-95 disabled:opacity-50 cursor-pointer"
+            >
+              {createFamilyMutation.isPending ? (
+                <Loader2 className="size-3.5 animate-spin" />
+              ) : (
+                <Plus className="size-3.5" />
+              )}
+              Tạo gia đình
+            </button>
+          </form>
         </CardContent>
       </Card>
     </div>
