@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from 'react';
 import { PhoneCall, Volume2, VolumeX, Wifi, WifiOff } from 'lucide-react';
-import { CallLabPanel } from '@/components/lab/CallLabPanel';
+import { LiveCallProtectionPanel } from '@/features/call-protection/components/LiveCallProtectionPanel';
 import { useAppWorkspace } from '@/features/workspace/AppWorkspaceContext';
 
 export default function AppCallsPage() {
@@ -41,7 +41,7 @@ export default function AppCallsPage() {
             }`}
           >
             {connected ? <Wifi className="size-3.5" /> : <WifiOff className="size-3.5" />}
-            {connected ? 'Đang kết nối trực tuyến' : 'Chế độ cục bộ'}
+            {connected ? 'Đang kết nối /call-monitor' : 'Chưa kết nối realtime'}
           </span>
 
           <button
@@ -59,7 +59,7 @@ export default function AppCallsPage() {
         </div>
       </div>
 
-      <CallLabPanel
+      <LiveCallProtectionPanel
         voiceEnabled={voiceEnabled}
         onConnectionChange={handleConnectionChange}
       />

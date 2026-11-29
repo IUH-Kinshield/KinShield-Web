@@ -32,7 +32,9 @@ function requiresAuthentication(config: InternalAxiosRequestConfig): boolean {
     (method === 'post' && path === 'auth/password/change') ||
     path === 'profile/extras' ||
     path === 'xray/analyze' ||
-    path?.startsWith('xray/') === true
+    path?.startsWith('xray/') === true ||
+    path === 'families' ||
+    path?.startsWith('families/') === true
   );
 }
 
@@ -96,4 +98,4 @@ apiClient.interceptors.response.use(
   },
 );
 
-export { apiClient };
+export { apiClient, refreshAccessToken };
