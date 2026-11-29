@@ -10,7 +10,7 @@ import {
 } from '../utils/call-protection';
 
 const MAX_CHUNK_LENGTH = 2_000;
-const CHUNK_TIMEOUT_MS = 15_000;
+const CHUNK_TIMEOUT_MS = 22_000;
 
 interface CallMonitorClientOptions {
   familyId: string;
