@@ -2,9 +2,6 @@
 
 import { useTheme } from 'next-themes';
 import {
-  BookOpenCheck,
-  CheckCircle2,
-  Circle,
   Download,
   History,
   Moon,
@@ -25,7 +22,6 @@ import {
 } from '@/components/ui/card';
 import {
   formatVnd,
-  GOLDEN_SAFETY_RULES,
   THRESHOLD_OPTIONS_VND,
 } from '@/features/profile/profile-extras-logic';
 import { downloadProfileBackupJson } from '@/features/profile/profile-storage';
@@ -38,7 +34,6 @@ interface ProfilePreferencesPanelProps {
   email: string;
   extras: UserProfileExtras;
   onUpdatePreferences: (patch: Partial<SafetyPreferences>) => void;
-  onToggleRule: (ruleId: string) => void;
   onResetExtras: () => void;
 }
 
@@ -46,7 +41,6 @@ export function ProfilePreferencesPanel({
   email,
   extras,
   onUpdatePreferences,
-  onToggleRule,
   onResetExtras,
 }: ProfilePreferencesPanelProps) {
   const { resolvedTheme, setTheme } = useTheme();
@@ -234,57 +228,6 @@ export function ProfilePreferencesPanel({
               Nghe thử giọng cảnh báo tiếng Việt
             </Button>
           </div>
-        </CardContent>
-      </Card>
-
-      {/* 5 Golden Anti-Scam Rules for Parents */}
-      <Card className="storybook-card rounded-[2rem]">
-        <CardHeader>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <CardTitle className="flex items-center gap-2 font-serif text-xl sm:text-2xl font-extrabold text-foreground">
-              <BookOpenCheck className="size-5 text-primary" />
-              Cẩm nang 5 nguyên tắc vàng cho ba mẹ
-            </CardTitle>
-            <span className="text-xs font-extrabold text-primary">
-              Đã ghi nhớ {extras.acknowledgedRuleIds.length}/
-              {GOLDEN_SAFETY_RULES.length}
-            </span>
-          </div>
-          <CardDescription className={bodySize}>
-            Bấm đánh dấu từng nguyên tắc để cả nhà cùng thuộc lòng trước mọi chiêu
-            lừa đảo.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-2.5">
-          {GOLDEN_SAFETY_RULES.map((rule) => {
-            const checked = extras.acknowledgedRuleIds.includes(rule.id);
-            return (
-              <button
-                key={rule.id}
-                type="button"
-                onClick={() => onToggleRule(rule.id)}
-                className={`flex w-full items-start gap-3 rounded-2xl border p-4 text-left transition cursor-pointer ${
-                  checked
-                    ? 'border-success-foreground/30 bg-story-sage/75'
-                    : 'border-border bg-card hover:border-primary/40'
-                }`}
-              >
-                {checked ? (
-                  <CheckCircle2 className="size-5 shrink-0 text-success-foreground mt-0.5" />
-                ) : (
-                  <Circle className="size-5 shrink-0 text-muted-foreground mt-0.5" />
-                )}
-                <div className="space-y-0.5">
-                  <p className={`font-extrabold text-foreground ${bodySize}`}>
-                    {rule.title}
-                  </p>
-                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                    {rule.detail}
-                  </p>
-                </div>
-              </button>
-            );
-          })}
         </CardContent>
       </Card>
 

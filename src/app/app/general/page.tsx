@@ -9,15 +9,11 @@ import {
   Landmark,
   PhoneCall,
   ScanSearch,
-  ShieldAlert,
   ShieldCheck,
   Users,
 } from 'lucide-react';
 import { UserAvatarDisplay } from '@/features/profile/components/UserAvatarDisplay';
-import {
-  formatVnd,
-  GOLDEN_SAFETY_RULES,
-} from '@/features/profile/profile-extras-logic';
+import { formatVnd } from '@/features/profile/profile-extras-logic';
 import { useAppWorkspace } from '@/features/workspace/AppWorkspaceContext';
 
 const TIME_FORMATTER = new Intl.DateTimeFormat('vi-VN', {
@@ -268,7 +264,7 @@ export default function AppGeneralPage() {
                 Kho an toàn gia đình
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Số gọi khẩn cấp, tài khoản tin cậy và cẩm nang chống lừa đảo.
+                Số gọi khẩn cấp và tài khoản ngân hàng tin cậy của gia đình.
               </p>
             </div>
             <Link
@@ -337,27 +333,6 @@ export default function AppGeneralPage() {
               )}
             </div>
           </div>
-
-          <Link
-            href="/app/academy"
-            className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 px-4 py-3 hover:border-slate-400 dark:hover:border-slate-600 transition"
-          >
-            <div className="flex items-center gap-3 min-w-0">
-              <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                <ShieldAlert className="size-4" />
-              </span>
-              <div className="min-w-0">
-                <p className="text-xs font-bold text-slate-900 dark:text-slate-100">
-                  Cẩm nang 5 nguyên tắc vàng chống lừa đảo
-                </p>
-                <p className="text-xs text-slate-600 dark:text-slate-400">
-                  Đã ghi nhớ {extras.acknowledgedRuleIds.length}/{GOLDEN_SAFETY_RULES.length} nguyên
-                  tắc
-                </p>
-              </div>
-            </div>
-            <ArrowRight className="size-4 shrink-0 text-slate-500" />
-          </Link>
         </section>
 
         {/* Right: Clean Divided Activity Feed */}

@@ -13,8 +13,7 @@ import { ProfilePreferencesPanel } from '@/features/profile/components/ProfilePr
 import { useAppWorkspace } from '@/features/workspace/AppWorkspaceContext';
 
 export default function AppSettingsPage() {
-  const { user, extras, updatePreferences, toggleGoldenRule, resetExtras } =
-    useAppWorkspace();
+  const { user, extras, updatePreferences, resetExtras } = useAppWorkspace();
 
   return (
     <div className="space-y-6">
@@ -36,7 +35,6 @@ export default function AppSettingsPage() {
         email={user.email}
         extras={extras}
         onUpdatePreferences={updatePreferences}
-        onToggleRule={toggleGoldenRule}
         onResetExtras={resetExtras}
       />
 

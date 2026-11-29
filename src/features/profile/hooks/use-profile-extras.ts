@@ -232,25 +232,6 @@ export function useProfileExtras(userId: string, displayName: string) {
     [commit],
   );
 
-  const toggleGoldenRule = useCallback(
-    (ruleId: string) => {
-      commit((prev) => {
-        const exists = prev.acknowledgedRuleIds.includes(ruleId);
-        const acknowledgedRuleIds = exists
-          ? prev.acknowledgedRuleIds.filter((id) => id !== ruleId)
-          : [...prev.acknowledgedRuleIds, ruleId];
-        return {
-          ...prev,
-          acknowledgedRuleIds,
-          activityLog: exists
-            ? prev.activityLog
-            : appendActivityLog(prev.activityLog, 'Đánh dấu đã nhớ một nguyên tắc chống lừa đảo'),
-        };
-      });
-    },
-    [commit],
-  );
-
   const resetExtras = useCallback(() => {
     hasLocalMutationRef.current = true;
     const next = {
@@ -291,7 +272,6 @@ export function useProfileExtras(userId: string, displayName: string) {
     removeEmergencyContact,
     addTrustedAccount,
     removeTrustedAccount,
-    toggleGoldenRule,
     resetExtras,
   };
 }
