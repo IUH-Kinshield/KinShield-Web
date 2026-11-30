@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  /* Next.js config options (KinShield Web — Dokploy auto-deploy verified) */
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
