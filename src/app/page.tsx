@@ -3,6 +3,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import {
+  BarChart3,
+  ExternalLink,
+  FileCode2,
   Heart,
   HeartHandshake,
   Home,
@@ -61,6 +64,54 @@ const SCENARIOS = [
     alt: 'Ông bà Việt Nam bình tĩnh bên tách trà khi khiên hồng chặn cuộc gọi và ứng dụng giả',
   },
 ] as const;
+
+const BENCHMARK_SUITES = [
+  {
+    suite: 'Lớp 1 · 14 Ảnh thật (ELA Bill giả, VietQR PNG, Zalo/SMS)',
+    passed: '14 / 14',
+    accuracy: '100.0%',
+    f1: '100.0%',
+    fpr: '0.0%',
+  },
+  {
+    suite: 'Lớp 2 · Cuộc gọi thao túng đơn lượt (Công an, Shipper, EVN...)',
+    passed: '18 / 18',
+    accuracy: '100.0%',
+    f1: '100.0%',
+    fpr: '0.0%',
+  },
+  {
+    suite: 'Lớp 2 · Cuộc gọi leo thang đa lượt (có lịch sử hội thoại)',
+    passed: '8 / 8',
+    accuracy: '100.0%',
+    f1: '100.0%',
+    fpr: '0.0%',
+  },
+  {
+    suite: 'Lớp 2 · Cuộc gọi né từ khóa, không dấu STT & tiếng lóng',
+    passed: '6 / 6',
+    accuracy: '100.0%',
+    f1: '100.0%',
+    fpr: '0.0%',
+  },
+  {
+    suite: 'Lớp 1 · Tin nhắn Zalo / SMS & Link Phishing / .APK',
+    passed: '31 / 34',
+    accuracy: '91.2%',
+    f1: '93.0%',
+    fpr: '8.3%',
+  },
+  {
+    suite: 'Lớp 1 · Kịch bản lách luật, chuỗi VietQR & Ca bẫy khó',
+    passed: '18 / 20',
+    accuracy: '90.0%',
+    f1: '90.9%',
+    fpr: '11.1%',
+  },
+] as const;
+
+const BENCHMARK_REPORT_URL = 'https://iuh-kinshield.github.io/KinShield-Benchmark/';
+const BENCHMARK_REPO_URL = 'https://github.com/IUH-Kinshield/KinShield-Benchmark';
 
 function WaveDivider({ flip = false }: { flip?: boolean }) {
   return (
@@ -401,6 +452,137 @@ export default function FamilyLandingPage() {
             </div>
           </section>
         </StoryReveal>
+
+        <WaveDivider />
+
+        {/* ==================== 5. PUBLIC 100-CASE BENCHMARK PROOF ==================== */}
+        <StoryReveal>
+          <section
+            id="benchmark"
+            className="rounded-[2.25rem] bg-card border border-border p-6 sm:p-10 shadow-sm space-y-7"
+          >
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+              <div className="space-y-2 max-w-2xl">
+                <p className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-widest uppercase text-primary">
+                  <BarChart3 className="w-3.5 h-3.5" />
+                  Kiểm chứng thực nghiệm • 100 kịch bản lừa đảo Việt Nam
+                </p>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground leading-tight">
+                  Khả năng chống lừa đảo đã được đo lường công khai.
+                </h2>
+                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                  Đánh giá trực tiếp trên hệ thống KinShield-AI production (Claude + Qdrant RAG +
+                  ELA/VietQR) qua 6 nhóm tình huống thực tế: 65 ca lừa đảo đa dạng và 35 ca an toàn
+                  dễ nhầm lẫn.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                <a
+                  href={BENCHMARK_REPORT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold text-xs sm:text-sm shadow-md shadow-primary/20 transition hover:-translate-y-0.5"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  Xem báo cáo 100 ca
+                </a>
+                <a
+                  href={BENCHMARK_REPO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-background hover:bg-secondary border border-border text-foreground font-bold text-xs sm:text-sm transition"
+                >
+                  <FileCode2 className="w-4 h-4 text-primary" />
+                  Dữ liệu nguồn
+                </a>
+              </div>
+            </div>
+
+            {/* 4 Key Benchmark Metrics */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+              <div className="rounded-2xl bg-story-blush/60 border border-border p-4">
+                <p className="text-[11px] font-extrabold uppercase tracking-wider text-muted-foreground">
+                  Độ chính xác tổng thể
+                </p>
+                <p className="text-2xl sm:text-3xl font-extrabold text-primary mt-1">95.0%</p>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  95 / 100 ca • F1-Score 96.12%
+                </p>
+              </div>
+              <div className="rounded-2xl bg-background border border-border p-4">
+                <p className="text-[11px] font-extrabold uppercase tracking-wider text-muted-foreground">
+                  Chặn cuộc gọi (Lớp 2)
+                </p>
+                <p className="text-2xl sm:text-3xl font-extrabold text-foreground mt-1">100%</p>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  32 / 32 ca đơn &amp; đa lượt • 0% báo nhầm
+                </p>
+              </div>
+              <div className="rounded-2xl bg-background border border-border p-4">
+                <p className="text-[11px] font-extrabold uppercase tracking-wider text-muted-foreground">
+                  Soi ảnh thật &amp; QR (Lớp 1)
+                </p>
+                <p className="text-2xl sm:text-3xl font-extrabold text-foreground mt-1">100%</p>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  14 / 14 ảnh bill ELA, QR &amp; chat
+                </p>
+              </div>
+              <div className="rounded-2xl bg-background border border-border p-4">
+                <p className="text-[11px] font-extrabold uppercase tracking-wider text-muted-foreground">
+                  Tỷ lệ báo nhầm (FPR)
+                </p>
+                <p className="text-2xl sm:text-3xl font-extrabold text-foreground mt-1">5.7%</p>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  33 / 35 mẫu an toàn &amp; bẫy khó đúng
+                </p>
+              </div>
+            </div>
+
+            {/* Compact Continuous Academic Breakdown Table */}
+            <div className="overflow-x-auto rounded-2xl border border-border">
+              <table className="w-full border-collapse text-left text-xs sm:text-sm">
+                <thead>
+                  <tr className="bg-secondary/60 border-b border-border text-foreground">
+                    <th className="py-3 px-4 font-bold">Nhóm kịch bản kiểm thử (6 Suites)</th>
+                    <th className="py-3 px-3 font-bold text-right whitespace-nowrap">Đạt</th>
+                    <th className="py-3 px-3 font-bold text-right whitespace-nowrap">Accuracy</th>
+                    <th className="py-3 px-3 font-bold text-right whitespace-nowrap">F1-Score</th>
+                    <th className="py-3 px-4 font-bold text-right whitespace-nowrap">FPR</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {BENCHMARK_SUITES.map((row) => (
+                    <tr key={row.suite} className="hover:bg-secondary/30 transition-colors">
+                      <td className="py-2.5 px-4 text-foreground font-medium">{row.suite}</td>
+                      <td className="py-2.5 px-3 text-right font-mono text-muted-foreground whitespace-nowrap">
+                        {row.passed}
+                      </td>
+                      <td className="py-2.5 px-3 text-right font-mono font-bold text-foreground whitespace-nowrap">
+                        {row.accuracy}
+                      </td>
+                      <td className="py-2.5 px-3 text-right font-mono text-muted-foreground whitespace-nowrap">
+                        {row.f1}
+                      </td>
+                      <td className="py-2.5 px-4 text-right font-mono text-muted-foreground whitespace-nowrap">
+                        {row.fpr}
+                      </td>
+                    </tr>
+                  ))}
+                  <tr className="bg-secondary/50 font-bold text-foreground border-t border-border">
+                    <td className="py-3 px-4">Tổng thể toàn hệ thống (100 kịch bản thực tế)</td>
+                    <td className="py-3 px-3 text-right font-mono whitespace-nowrap">95 / 100</td>
+                    <td className="py-3 px-3 text-right font-mono text-primary whitespace-nowrap">
+                      95.0%
+                    </td>
+                    <td className="py-3 px-3 text-right font-mono whitespace-nowrap">96.1%</td>
+                    <td className="py-3 px-4 text-right font-mono whitespace-nowrap">5.7%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </StoryReveal>
       </main>
 
       <footer className="border-t border-border/80 bg-card/60 py-8">
@@ -428,6 +610,9 @@ export default function FamilyLandingPage() {
             </a>
             <a href="#scenarios" className="hover:text-primary transition">
               Tình huống
+            </a>
+            <a href="#benchmark" className="hover:text-primary transition">
+              Kiểm chứng
             </a>
             <Link href="/auth" className="hover:text-primary transition">
               Đăng nhập
